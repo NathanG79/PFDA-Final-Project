@@ -16,6 +16,9 @@ class Upgrade():
         self.popup_offset = (50, -50)
         self.popup_pos = (self.pos[0] + self.popup_offset[0],
                           self.pos[1] + self.popup_offset[1])
+        self.text = list_from_csv_item(text.replace("`",","))
+        # I had replaced all , in mod descriptions with ` to avoid
+        # issues with the csv format. So now have to swap them back.
         self.image = self._init_image()
         self.highlight_image = self._init_highlight_image()
         self.popup = self._init_popup_surface()
@@ -34,17 +37,22 @@ class Upgrade():
         return highlight_image
 
     def _init_popup_surface(self):
-        popup = pygame.Surface((150, 100))
-        text_lines = ["line 1",
-                      "line 2",
-                      "blah blah blah blah blah",
-                      "fsdfgsdghsdf gsdfg"
-                      ]
+        popup = pygame.Surface(self._get_popup_size())
         font = pygame.font.SysFont("freesansbold", 15)
-        for id, text in enumerate(text_lines):
+        for id, text in enumerate(self.text):
             text_surface = font.render(text, True, (255, 255, 255))
-            popup.blit(text_surface, (0,id * 15))
+            popup.blit(text_surface, (0, id * 15))
         return popup
+
+    def _get_popup_size(self):
+        width, height = 0, 0
+        for line in self.text:
+            x,y = self.font.size(line)
+            height += y
+            if x > width:
+                width = x
+        #self.popup_size = (width, height)
+        return (width, height)
 
     def draw(self, surface, display_popup):
         surface.blit(self.image, self.pos)
