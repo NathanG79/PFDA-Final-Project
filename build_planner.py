@@ -24,10 +24,15 @@ class Upgrade():
         highlight_image = pygame.transform.scale(highlight_image, self.size)
         return image, highlight_image
 
-    def draw(self, surface):
+    def draw(self, surface, display_popup):
         surface.blit(self.image, self.pos)
         if self.is_active:
             surface.blit(self.highlight_image, self.pos)
+        if display_popup:
+            pygame.draw.rect(surface, pygame.Color(255,255,255),
+                             pygame.Rect(self.pos[0] + 50,
+                                         self.pos[1] - 50,50,50))
+
 
     def scroll(self, scroll_pos):
         self.pos = (self.orig_pos[0],
@@ -60,7 +65,7 @@ class AllUpgrades():
     def __init__(self):
         self.hover_id = None
         self.hover_time = 0
-        self.popup_threshold = 1000
+        self.popup_threshold = 500
         self.mods = []
         with open('mods.csv') as file:
             csv_reader = csv.reader(file)
@@ -100,8 +105,8 @@ class AllUpgrades():
         return x, y
 
     def draw(self, surface):
-        for mod in self.mods:
-            mod[1].draw(surface)
+        for id, mod in enumerate(self.mods):
+            mod[1].draw(surface, self._is_popup_active(id))
 
     def scroll(self, scroll_pos):
         for mod in self.mods:
@@ -121,8 +126,8 @@ class AllUpgrades():
         else:
             self.hover_time = 0
         self.hover_id = new_id
-        if self.hover_time > self.popup_threshold:
-            print("display popup for id", self.hover_id)
+        #if self.hover_time > self.popup_threshold:
+        #    print("display popup for id", self.hover_id)
 
     def _find_index(self, target):
         # This wouldn't be necessary if I used a dictionary instead.
@@ -150,6 +155,12 @@ class AllUpgrades():
             for exclusive in exclusives_list:
                 exclusive_id = self._find_index(exclusive)
                 self.mods[exclusive_id][1].set_activity(False)
+
+    def _is_popup_active(self, id):
+        if id == self.hover_id:
+            if self.hover_time > self.popup_threshold:
+                return True
+        return False
 
 
 
