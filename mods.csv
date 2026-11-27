@@ -1,213 +1,213 @@
-name,category,category_num,subcategory,subcategory_num,group_num,num_in_group,exclusive,parent,child
-Blaster,gear,1,weapon,1,1,0,Blaster;Split_Shot;Railgun;Grenade;Pulse;Flak;Salvo;Thermal_Lance;Blade;Swords;Vortex;Torrent;Dart,,
-Split_Shot,gear,1,weapon,1,1,1,Blaster;Split_Shot;Railgun;Grenade;Pulse;Flak;Salvo;Thermal_Lance;Blade;Swords;Vortex;Torrent;Dart,,
-Railgun,gear,1,weapon,1,1,2,Blaster;Split_Shot;Railgun;Grenade;Pulse;Flak;Salvo;Thermal_Lance;Blade;Swords;Vortex;Torrent;Dart,,
-Grenade,gear,1,weapon,1,1,3,Blaster;Split_Shot;Railgun;Grenade;Pulse;Flak;Salvo;Thermal_Lance;Blade;Swords;Vortex;Torrent;Dart,,
-Pulse,gear,1,weapon,1,1,4,Blaster;Split_Shot;Railgun;Grenade;Pulse;Flak;Salvo;Thermal_Lance;Blade;Swords;Vortex;Torrent;Dart,,
-Flak,gear,1,weapon,1,1,5,Blaster;Split_Shot;Railgun;Grenade;Pulse;Flak;Salvo;Thermal_Lance;Blade;Swords;Vortex;Torrent;Dart,,
-Salvo,gear,1,weapon,1,1,6,Blaster;Split_Shot;Railgun;Grenade;Pulse;Flak;Salvo;Thermal_Lance;Blade;Swords;Vortex;Torrent;Dart,,
-Thermal_Lance,gear,1,weapon,1,1,7,Blaster;Split_Shot;Railgun;Grenade;Pulse;Flak;Salvo;Thermal_Lance;Blade;Swords;Vortex;Torrent;Dart,,
-Blade,gear,1,weapon,1,1,8,Blaster;Split_Shot;Railgun;Grenade;Pulse;Flak;Salvo;Thermal_Lance;Blade;Swords;Vortex;Torrent;Dart,,
-Swords,gear,1,weapon,1,1,9,Blaster;Split_Shot;Railgun;Grenade;Pulse;Flak;Salvo;Thermal_Lance;Blade;Swords;Vortex;Torrent;Dart,,
-Vortex,gear,1,weapon,1,1,10,Blaster;Split_Shot;Railgun;Grenade;Pulse;Flak;Salvo;Thermal_Lance;Blade;Swords;Vortex;Torrent;Dart,,
-Torrent,gear,1,weapon,1,1,11,Blaster;Split_Shot;Railgun;Grenade;Pulse;Flak;Salvo;Thermal_Lance;Blade;Swords;Vortex;Torrent;Dart,,
-Dart,gear,1,weapon,1,1,12,Blaster;Split_Shot;Railgun;Grenade;Pulse;Flak;Salvo;Thermal_Lance;Blade;Swords;Vortex;Torrent;Dart,,
-Standard_Shield,gear,1,shield,2,1,0,Standard_Shield;Halo;Temporal;Reflect;Warp;Shockwave;Amp;Bastion;Orbital;Siphon;Rapid_Reconstruction,,
-Halo,gear,1,shield,2,1,1,Standard_Shield;Halo;Temporal;Reflect;Warp;Shockwave;Amp;Bastion;Orbital;Siphon;Rapid_Reconstruction,,
-Temporal,gear,1,shield,2,1,2,Standard_Shield;Halo;Temporal;Reflect;Warp;Shockwave;Amp;Bastion;Orbital;Siphon;Rapid_Reconstruction,,
-Reflect,gear,1,shield,2,1,3,Standard_Shield;Halo;Temporal;Reflect;Warp;Shockwave;Amp;Bastion;Orbital;Siphon;Rapid_Reconstruction,,
-Warp,gear,1,shield,2,1,4,Standard_Shield;Halo;Temporal;Reflect;Warp;Shockwave;Amp;Bastion;Orbital;Siphon;Rapid_Reconstruction,,
-Shockwave,gear,1,shield,2,1,5,Standard_Shield;Halo;Temporal;Reflect;Warp;Shockwave;Amp;Bastion;Orbital;Siphon;Rapid_Reconstruction,,
-Amp,gear,1,shield,2,1,6,Standard_Shield;Halo;Temporal;Reflect;Warp;Shockwave;Amp;Bastion;Orbital;Siphon;Rapid_Reconstruction,,
-Bastion,gear,1,shield,2,1,7,Standard_Shield;Halo;Temporal;Reflect;Warp;Shockwave;Amp;Bastion;Orbital;Siphon;Rapid_Reconstruction,,
-Orbital,gear,1,shield,2,1,8,Standard_Shield;Halo;Temporal;Reflect;Warp;Shockwave;Amp;Bastion;Orbital;Siphon;Rapid_Reconstruction,,
-Siphon,gear,1,shield,2,1,9,Standard_Shield;Halo;Temporal;Reflect;Warp;Shockwave;Amp;Bastion;Orbital;Siphon;Rapid_Reconstruction,,
-Standard_Body,gear,1,body,3,1,0,Standard_Body;Assault;Spectre;Sentinel;Engineer;Firefly;Hullbreaker;Carrier;Architect;Battery;Viper;Courser;Research;Leviathan,,
-Assault,gear,1,body,3,1,1,Standard_Body;Assault;Spectre;Sentinel;Engineer;Firefly;Hullbreaker;Carrier;Architect;Battery;Viper;Courser;Research;Leviathan,,
-Spectre,gear,1,body,3,1,2,Standard_Body;Assault;Spectre;Sentinel;Engineer;Firefly;Hullbreaker;Carrier;Architect;Battery;Viper;Courser;Research;Leviathan,,
-Sentinel,gear,1,body,3,1,3,Standard_Body;Assault;Spectre;Sentinel;Engineer;Firefly;Hullbreaker;Carrier;Architect;Battery;Viper;Courser;Research;Leviathan,,
-Engineer,gear,1,body,3,1,4,Standard_Body;Assault;Spectre;Sentinel;Engineer;Firefly;Hullbreaker;Carrier;Architect;Battery;Viper;Courser;Research;Leviathan,,
-Firefly,gear,1,body,3,1,5,Standard_Body;Assault;Spectre;Sentinel;Engineer;Firefly;Hullbreaker;Carrier;Architect;Battery;Viper;Courser;Research;Leviathan,,
-Hullbreaker,gear,1,body,3,1,6,Standard_Body;Assault;Spectre;Sentinel;Engineer;Firefly;Hullbreaker;Carrier;Architect;Battery;Viper;Courser;Research;Leviathan,,
-Carrier,gear,1,body,3,1,7,Standard_Body;Assault;Spectre;Sentinel;Engineer;Firefly;Hullbreaker;Carrier;Architect;Battery;Viper;Courser;Research;Leviathan,,
-Architect,gear,1,body,3,1,8,Standard_Body;Assault;Spectre;Sentinel;Engineer;Firefly;Hullbreaker;Carrier;Architect;Battery;Viper;Courser;Research;Leviathan,,
-Battery,gear,1,body,3,1,9,Standard_Body;Assault;Spectre;Sentinel;Engineer;Firefly;Hullbreaker;Carrier;Architect;Battery;Viper;Courser;Research;Leviathan,,
-Viper,gear,1,body,3,1,10,Standard_Body;Assault;Spectre;Sentinel;Engineer;Firefly;Hullbreaker;Carrier;Architect;Battery;Viper;Courser;Research;Leviathan,,
-Courser,gear,1,body,3,1,11,Standard_Body;Assault;Spectre;Sentinel;Engineer;Firefly;Hullbreaker;Carrier;Architect;Battery;Viper;Courser;Research;Leviathan,,
-Research,gear,1,body,3,1,12,Standard_Body;Assault;Spectre;Sentinel;Engineer;Firefly;Hullbreaker;Carrier;Architect;Battery;Viper;Courser;Research;Leviathan,,
-Leviathan,gear,1,body,3,1,13,Standard_Body;Assault;Spectre;Sentinel;Engineer;Firefly;Hullbreaker;Carrier;Architect;Battery;Viper;Courser;Research;Leviathan,,
-Velocity,mod,2,weapon,1,15,1,,,Snipe;Calibrate;Incendiary_Strike
-Snipe,mod,2,weapon,1,15,2,,Velocity,Incendiary_Strike;Warp_Strike
-Calibrate,mod,2,weapon,1,15,3,,Velocity,Incendiary_Strike;Saturation_Fire
-Incendiary_Strike,mod,2,weapon,1,15,4,,Velocity;Snipe;Calibrate,
-Rapid_Fire,mod,2,weapon,1,7,1,,,Burst_Fire;Warpath;Siege_Weaponry
-Burst_Fire,mod,2,weapon,1,7,2,,Rapid_Fire,Siege_Weaponry;Barrage
-Warpath,mod,2,weapon,1,7,3,,Rapid_Fire,Siege_Weaponry;Leaf_on_the_wind;Strafing_Strikes
-Siege_Weaponry,mod,2,weapon,1,7,4,,Rapid_Fire;Burst_Fire;Warpath,Saturation_Fire
-Volley,mod,2,weapon,1,8,1,,,Focus_Fire;Firing_Array;Fusillade
-Focus_Fire,mod,2,weapon,1,8,2,,Volley,Fusillade;Barrage
-Firing_Array,mod,2,weapon,1,8,3,,Volley,Fusillade
-Fusillade,mod,2,weapon,1,8,4,,Volley;Focus_Fire;Firing_Array,
-Magnitude,mod,2,weapon,1,0,1,,,Payload;Splinter;Charged_Shot;Infuse
-Payload,mod,2,weapon,1,0,2,,Magnitude,Charged_Shot;Antimatter_Rounds;Singular_Strike
-Splinter,mod,2,weapon,1,0,3,,Magnitude,Charged_Shot
-Charged_Shot,mod,2,weapon,1,0,4,,Magnitude;Payload;Splinter,Rancor;Charged_Mines;Charged_Shields
-Blast_Radius,mod,2,weapon,1,1,1,,,High_Explosive;Concentrated_Blast;Rupture
-High_Explosive,mod,2,weapon,1,1,2,,Blast_Radius,Rupture
-Concentrated_Blast,mod,2,weapon,1,1,3,,Blast_Radius,Rupture;Antimatter_Rounds
-Rupture,mod,2,weapon,1,1,4,,Blast_Radius;High_Explosive;Concentrated_Blast,Deflagration
-Targeting,mod,2,weapon,1,14,1,,,Guidance;Homing_Strike;Convergence
-Guidance,mod,2,weapon,1,14,2,,Targeting,Convergence
-Homing_Strike,mod,2,weapon,1,14,3,,Targeting,Convergence
-Convergence,mod,2,weapon,1,14,4,,Targeting;Guidance;Homing_Strike,
-Candescence,mod,2,weapon,1,21,1,,,Corrosion;Purge;Purification;Dying_Star;Burnout_Reactors
-Corrosion,mod,2,weapon,1,21,2,,Candescence,Purification
-Purge,mod,2,weapon,1,21,3,,Candescence,Purification;Deflagration
-Purification,mod,2,weapon,1,21,4,,Candescence;Corrosion;Purge,
-Skirmish,mod,2,weapon,1,22,1,,,Blitz;Terminate;Essence_Sap
-Blitz,mod,2,weapon,1,22,2,,Skirmish,Essence_Sap
-Terminate,mod,2,weapon,1,22,3,,Skirmish,Essence_Sap
-Essence_Sap,mod,2,weapon,1,22,4,,Skirmish;Blitz;Terminate,
-Hull_Strength,mod,2,body,2,23,1,,,Absorption;Juggernaut;Force_Armor
-Absorption,mod,2,body,2,23,2,,Hull_Strength,Force_Armor;Rancor
-Juggernaut,mod,2,body,2,23,3,,Hull_Strength,Force_Armor;Singular_Strike
-Force_Armor,mod,2,body,2,23,4,,Hull_Strength;Absorption;Juggernaut,
-Regeneration,mod,2,body,2,24,1,,,Regenerative_Shields;Rapid_Reconstruction;Adrenal_Module
-Regenerative_Shields,mod,2,body,2,24,2,Rapid_Reconstruction,Regeneration,Adrenal_Module
-Rapid_Reconstruction,mod,2,body,2,24,3,Regenerative_Shields;Emergency_Systems;Gemini_Protocol;Conversion;Shield_Durability;Reflexive_Shields;Barrier;Omni_Shield;Shield_Cooldown;Volatile_Shields;Flash_Shielding;Discharge;Shield_Effect_Radius;Radiant_Shields;Focused_Shields;Weaponized_Shields;Standard_Shield;Halo;Temporal;Reflect;Warp;Shockwave;Amp;Bastion;Orbital;Siphon;Shielded_Constructs,Regeneration,Adrenal_Module
-Adrenal_Module,mod,2,body,2,24,4,,Regeneration;Regenerative_Shields;Rapid_Reconstruction,
-Improved_Thrusters,mod,2,body,2,16,1,,,Deadly_Wake;Streamline;Blink
-Deadly_Wake,mod,2,body,2,16,2,,Improved_Thrusters,Blink;Tempest_Break
-Streamline,mod,2,body,2,16,3,,Improved_Thrusters,Blink;Leaf_on_the_wind
-Blink,mod,2,body,2,16,4,,Improved_Thrusters;Deadly_Wake;Streamline,Warp_Strike;Void_Slice
-Stabilization,mod,2,body,2,17,1,,,Agility;Power_Reserves;Strafe;Celestial_Surge
-Agility,mod,2,body,2,17,2,,Stabilization,Strafe
-Power_Reserves,mod,2,body,2,17,3,,Stabilization,Strafe
-Strafe,mod,2,body,2,17,4,,Stabilization;Agility;Power_Reserves,Void_Slice;Strafing_Strikes;Apotheosis
-Adaptive_Armor,mod,2,shield,3,25,1,,,Channeling;Rebuke;Core_Shielding
-Channeling,mod,2,shield,3,25,2,,Adaptive_Armor,Core_Shielding
-Rebuke,mod,2,shield,3,25,3,,Adaptive_Armor,Core_Shielding
-Core_Shielding,mod,2,shield,3,25,4,,Adaptive_Armor;Channeling;Rebuke,Dying_Star
-Kinetic_Boost,mod,2,shield,3,18,1,,,Aegis;Celestial_Lance;Emergency_Systems;Apotheosis
-Aegis,mod,2,shield,3,18,2,,Kinetic_Boost,Emergency_Systems;Sanctuary
-Celestial_Lance,mod,2,shield,3,18,3,,Kinetic_Boost,Emergency_Systems;Celestial_Surge
-Emergency_Systems,mod,2,shield,3,18,4,Rapid_Reconstruction,Kinetic_Boost;Aegis;Celestial_Lance,
-Efficiency,mod,2,shield,3,19,1,,,Gemini_Protocol;Conversion;Regression
-Gemini_Protocol,mod,2,shield,3,19,2,Rapid_Reconstruction,Efficiency,Regression
-Conversion,mod,2,shield,3,19,3,Rapid_Reconstruction,Efficiency,Regression
-Regression,mod,2,shield,3,19,4,,Efficiency;Gemini_Protocol;Conversion,
-Shield_Durability,mod,2,shield,3,26,1,Rapid_Reconstruction,,Reflexive_Shields;Barrier;Omni_Shield
-Reflexive_Shields,mod,2,shield,3,26,2,Rapid_Reconstruction,Shield_Durability,Omni_Shield
-Barrier,mod,2,shield,3,26,3,Rapid_Reconstruction,Shield_Durability,Omni_Shield;Sanctuary
-Omni_Shield,mod,2,shield,3,26,4,Rapid_Reconstruction,Shield_Durability;Reflexive_Shields;Barrier,
-Shield_Cooldown,mod,2,shield,3,20,1,Rapid_Reconstruction,,Volatile_Shields;Flash_Shielding;Discharge
-Volatile_Shields,mod,2,shield,3,20,2,Rapid_Reconstruction,Shield_Cooldown,Discharge
-Flash_Shielding,mod,2,shield,3,20,3,Rapid_Reconstruction,Shield_Cooldown,Discharge;Tempest_Break
-Discharge,mod,2,shield,3,20,4,Rapid_Reconstruction,Shield_Cooldown;Volatile_Shields;Flash_Shielding,Infuse
-Shield_Effect_Radius,mod,2,shield,3,27,1,Rapid_Reconstruction,,Radiant_Shields;Focused_Shields;Weaponized_Shields
-Radiant_Shields,mod,2,shield,3,27,2,Rapid_Reconstruction,Shield_Effect_Radius,Weaponized_Shields
-Focused_Shields,mod,2,shield,3,27,3,Rapid_Reconstruction,Shield_Effect_Radius,Weaponized_Shields;Charged_Shields
-Weaponized_Shields,mod,2,shield,3,27,4,Rapid_Reconstruction,Shield_Effect_Radius;Radiant_Shields;Focused_Shields,
-Mines,mod,2,construct,4,2,1,,,Minefield;Loaded_Mines;Retribution;Mortar
-Minefield,mod,2,construct,4,2,2,,Mines,Retribution
-Loaded_Mines,mod,2,construct,4,2,3,,Mines,Retribution;Charged_Mines
-Retribution,mod,2,construct,4,2,4,,Mines;Minefield;Loaded_Mines,
-Drones,mod,2,construct,4,3,1,,,Grace_Protocol;Subsumption;Advanced_Engineering
-Grace_Protocol,mod,2,construct,4,3,2,,Drones,Advanced_Engineering
-Subsumption,mod,2,construct,4,3,3,,Drones,Advanced_Engineering
-Advanced_Engineering,mod,2,construct,4,3,4,,Drones;Grace_Protocol;Subsumption,
-Assault_Drones,mod,2,construct,4,4,1,Defense_Drones;Arc_Barrier;Counterpulse;Reconstitution,,Terminal_Directive;Formation_Battalion;Fleet_Commander
-Terminal_Directive,mod,2,construct,4,4,2,Defense_Drones;Arc_Barrier;Counterpulse;Reconstitution,Assault_Drones,Fleet_Commander
-Formation_Battalion,mod,2,construct,4,4,3,Defense_Drones;Arc_Barrier;Counterpulse;Reconstitution,Assault_Drones,Fleet_Commander
-Fleet_Commander,mod,2,construct,4,4,4,Defense_Drones;Arc_Barrier;Counterpulse;Reconstitution,Assault_Drones;Terminal_Directive;Formation_Battalion,
-Defense_Drones,mod,2,construct,4,5,1,Assault_Drones;Terminal_Directive;Formation_Battalion;Fleet_Commander,,Arc_Barrier;Counterpulse;Reconstitution
-Arc_Barrier,mod,2,construct,4,5,2,Assault_Drones;Terminal_Directive;Formation_Battalion;Fleet_Commander,Defense_Drones,Reconstitution
-Counterpulse,mod,2,construct,4,5,3,Assault_Drones;Terminal_Directive;Formation_Battalion;Fleet_Commander,Defense_Drones,Reconstitution
-Reconstitution,mod,2,construct,4,5,4,Assault_Drones;Terminal_Directive;Formation_Battalion;Fleet_Commander,Defense_Drones;Arc_Barrier;Counterpulse,
-Turret,mod,2,construct,4,9,1,,,Point_Defense;War_Machine;Counter_Artillery
-Point_Defense,mod,2,construct,4,9,2,,Turret,Counter_Artillery
-War_Machine,mod,2,construct,4,9,3,,Turret,Counter_Artillery
-Counter_Artillery,mod,2,construct,4,9,4,,Turret;Point_Defense;War_Machine,
-Ally,mod,2,construct,4,10,1,,,Nanotech_Reconstruction;Echo_Strike;Evolution
-Nanotech_Reconstruction,mod,2,construct,4,10,2,,Ally,Evolution
-Echo_Strike,mod,2,construct,4,10,3,,Ally,Evolution
-Evolution,mod,2,construct,4,10,4,,Ally;Nanotech_Reconstruction;Echo_Strike,
-Guardian,mod,2,construct,4,12,1,Interceptor;Outmaneuver;Wingman;Overpower,,Nanotech_Dissemination;Decoy_Signal;Medicharge
-Nanotech_Dissemination,mod,2,construct,4,12,2,Interceptor;Outmaneuver;Wingman;Overpower,Guardian,Medicharge
-Decoy_Signal,mod,2,construct,4,12,3,Interceptor;Outmaneuver;Wingman;Overpower,Guardian,Medicharge
-Medicharge,mod,2,construct,4,12,4,Interceptor;Outmaneuver;Wingman;Overpower,Guardian;Nanotech_Dissemination;Decoy_Signal,
-Interceptor,mod,2,construct,4,11,1,Guardian;Nanotech_Dissemination;Decoy_Signal;Medicharge,,Outmaneuver;Wingman;Overpower
-Outmaneuver,mod,2,construct,4,11,2,Guardian;Nanotech_Dissemination;Decoy_Signal;Medicharge,Interceptor,Overpower
-Wingman,mod,2,construct,4,11,3,Guardian;Nanotech_Dissemination;Decoy_Signal;Medicharge,Interceptor,Overpower
-Overpower,mod,2,construct,4,11,4,Guardian;Nanotech_Dissemination;Decoy_Signal;Medicharge,Interceptor;Outmaneuver;Wingman,
-Elegant_Construction,mod,2,construct,4,6,1,,,Self_Destruction;Shielded_Constructs;Overseer
-Self_Destruction,mod,2,construct,4,6,2,,Elegant_Construction,Overseer;Burnout_Reactors
-Shielded_Constructs,mod,2,construct,4,6,3,Rapid_Reconstruction,Elegant_Construction,Overseer
-Overseer,mod,2,construct,4,6,4,,Elegant_Construction;Self_Destruction;Shielded_Constructs,Mortar
-Priority_Zero,mod,2,construct,4,13,1,,,Overclock;Tactical_Link;Support_Specialist
-Overclock,mod,2,construct,4,13,2,,Priority_Zero,Support_Specialist
-Tactical_Link,mod,2,construct,4,13,3,,Priority_Zero,Support_Specialist
-Support_Specialist,mod,2,construct,4,13,4,,Priority_Zero;Overclock;Tactical_Link,
-Tempest_Break,super,3,regular,1,1,0,,Deadly_Wake;Flash_Shielding,
-Saturation_Fire,super,3,regular,1,1,1,,Calibrate;Siege_Weaponry,
-Mortar,super,3,regular,1,1,2,,Overseer;Mines,
-Celestial_Surge,super,3,regular,1,1,3,,Celestial_Lance;Stabilization,
-Rancor,super,3,regular,1,1,4,,Charged_Shot;Absorption,
-Charged_Mines,super,3,regular,1,1,4,,Charged_Shot;Loaded_Mines,
-Sanctuary,super,3,regular,1,1,5,,Aegis;Barrier,
-Antimatter_Rounds,super,3,regular,1,1,6,,Payload;Concentrated_Blast,
-Dying_Star,super,3,regular,1,1,7,,Candescence;Core_Shielding,
-Warp_Strike,super,3,regular,1,1,8,,Snipe;Blink,
-Burnout_Reactors,super,3,regular,1,1,9,,Self_Destruction;Candescence,
-Barrage,super,3,regular,1,1,10,,Focus_Fire;Burst_Fire,
-Void_Slice,super,3,regular,1,1,11,,Blink;Strafe,
-Leaf_on_the_wind,super,3,regular,1,1,12,,Streamline;Warpath,
-Singular_Strike,super,3,regular,1,1,13,,Payload;Juggernaut,
-Deflagration,super,3,regular,1,1,14,,Rupture;Purge,
-Charged_Shields,super,3,regular,1,1,15,,Charged_Shot;Focused_Shields,
-Infuse,super,3,regular,1,1,16,,Magnitude;Discharge,
-Strafing_Strikes,super,3,regular,1,1,17,,Warpath;Strafe,
-Apotheosis,super,3,regular,1,1,18,,Kinetic_Boost;Strafe,
-Hidden_Power,super,3,weird,2,2,19,,,
-Vital_Bond,super,3,weird,2,2,22,,,
-Apex_Machinery,super,3,weird,2,2,23,,,
-Last_Stand,super,3,weird,2,2,24,,,
-Mastery,super,3,weird,2,2,25,,,
-Ataraxia,super,3,weird,2,2,26,,,
-Polar_Inversion,wild,4,common,1,1,1,,,
-Propulsive_Munitions,wild,4,common,1,1,2,,,
-Mine_Specialist,wild,4,common,1,1,3,Mine_Specialist;Drone_Specialist;Turret_Specialist;Ally_Specialist,,
-Drone_Specialist,wild,4,common,1,1,4,Mine_Specialist;Drone_Specialist;Turret_Specialist;Ally_Specialist,,
-Turret_Specialist,wild,4,common,1,1,5,Mine_Specialist;Drone_Specialist;Turret_Specialist;Ally_Specialist,,
-Ally_Specialist,wild,4,common,1,1,6,Mine_Specialist;Drone_Specialist;Turret_Specialist;Ally_Specialist,,
-Slipstream,wild,4,common,1,2,7,,,
-Galvanic_Outburst,wild,4,common,1,2,8,,,
-Rampage,wild,4,common,1,2,9,,,
-Hypermetabolism,wild,4,common,1,2,10,,,
-Double_Tap,wild,4,common,1,2,11,,,
-Heavy_Caliber,wild,4,common,1,2,12,,,
-Energized_Shields,wild,4,common,1,2,13,,,
-Solar_Heart,wild,4,common,1,2,14,,,
-Scorching_Wake,wild,4,common,1,2,15,,,
-Masochism,wild,4,common,1,2,16,,,
-Defiance,wild,4,common,1,2,17,,,
-Outrage_Module,wild,4,rare,2,1,1,,,
-Phantom_Strike,wild,4,rare,2,1,2,,,
-Discord,wild,4,rare,2,1,3,,,
-Transmogrification,wild,4,rare,2,1,4,,,
-Death_Blossom,wild,4,rare,2,1,5,,,
-Revelation,wild,4,rare,2,1,6,,,
-Winnow,wild,4,rare,2,1,7,,,
-Obsession,wild,4,rare,2,1,8,,,
-Bravado,wild,4,rare,2,1,9,,,
-Chaotic_Ambition,wild,4,rare,2,2,10,,,
-Evolutionary_Niche,wild,4,rare,2,2,11,,,
-Spontaneous_Generation,wild,4,rare,2,2,12,,,
-Explosive_Growth,wild,4,ultra-rare,3,1,1,,,
-Quantum_Decoherence,wild,4,ultra-rare,3,1,2,,,
-Maelstrom,wild,4,ultra-rare,3,1,3,,,
-Grandeur,wild,4,ultra-rare,3,2,4,,,
-Twin_Strike,wild,4,ultra-rare,3,2,5,,,
-Far_Sight,wild,4,ultra-rare,3,2,6,,,
-Ricochet,wild,4,ultra-rare,3,2,7,,,
-Challenger,wild,4,ultra-rare,3,2,8,,,
+name,category,category_num,subcategory,subcategory_num,group_num,num_in_group,exclusive,parent,child,text
+Blaster,gear,1,weapon,1,1,0,Blaster;Split_Shot;Railgun;Grenade;Pulse;Flak;Salvo;Thermal_Lance;Blade;Swords;Vortex;Torrent;Dart,,,>+_Twin bullets;>=_Projectile size deteriorates over time;>=_Damage: 25; = Projectiles: 1x2; = Rate of Fire: 6 /s
+Split_Shot,gear,1,weapon,1,1,1,Blaster;Split_Shot;Railgun;Grenade;Pulse;Flak;Salvo;Thermal_Lance;Blade;Swords;Vortex;Torrent;Dart,,,>+ Project an array of bullets that fans outwards;>+_Projectiles create a cone-shaped burst on impact` dealing blast damage to other targets;>=_Damage: 24; = Blast damage: 50% of base damage; = Projectiles: 3; = Rate of Fire: 7.5 /s
+Railgun,gear,1,weapon,1,1,2,Blaster;Split_Shot;Railgun;Grenade;Pulse;Flak;Salvo;Thermal_Lance;Blade;Swords;Vortex;Torrent;Dart,,,>+ Fire a high-velocity` long-range projectile;>+_Projectiles penetrate destroyed targets` creating a spray of shrapnel and dealing blast damage;>=_Damage scales with weapon projectile velocity;>=_Damage: 165; = Projectiles: 1; = Shrapnel damage: 25% of base damage x2; = Shrapnel count: Scales with weapon projectile size` divided between projectiles fired; = Rate of fire: 1.33 /s
+Grenade,gear,1,weapon,1,1,3,Blaster;Split_Shot;Railgun;Grenade;Pulse;Flak;Salvo;Thermal_Lance;Blade;Swords;Vortex;Torrent;Dart,,,>+ Launch an explosive cluster grenade;>+ Explodes on impact or after a delay;>+_After the initial blast` cluster explosives pepper the area;>=_Cluster coverage scales with blast radius;>=_Blast damage: 90; = Projectiles: 1; = Cluster blast damage: 30% of base damage; = Cluster count: Scales with weapon projectile size` divided between projectiles fired; = Rate of Fire: 0.9 /s
+Pulse,gear,1,weapon,1,1,4,Blaster;Split_Shot;Railgun;Grenade;Pulse;Flak;Salvo;Thermal_Lance;Blade;Swords;Vortex;Torrent;Dart,,,>+ Creates a powerful electromagnetic blast centered on you;>+ Hits in two radial waves` the smaller of which deals twice as much damage;>+ The blasts gain 50% of blast radius modifiers as damage;>+_Also fires projectiles in a 240-degree cone;>=_Blast damage: 200` 100; = Projectile damage: 45% of base damage; = Projectiles: 12; = Rate of fire: 1 /s
+Flak,gear,1,weapon,1,1,5,Blaster;Split_Shot;Railgun;Grenade;Pulse;Flak;Salvo;Thermal_Lance;Blade;Swords;Vortex;Torrent;Dart,,,>+ Unleash a deadly` close-range burst of shrapnel;>+_Doubles added projectiles gained from upgrades;>=_Projectiles decelerate and degenerate over time;>=_Damage: 50; = Projectiles: 12; = Rate of fire: 1.5 /s
+Salvo,gear,1,weapon,1,1,6,Blaster;Split_Shot;Railgun;Grenade;Pulse;Flak;Salvo;Thermal_Lance;Blade;Swords;Vortex;Torrent;Dart,,,>+ Deploy a salvo of wild` heat-seeking missiles that explode in a small blast radius;>+ While not firing` you stockpile 4 missiles every 0.5 second interval` with diminishing returns as your stockpile becomes larger;>+ When you fire` you release your entire stockpile;>+ Modifiers to weapon projectile count affect the number of missiles stockpiled per interval;>+_Modifiers to weapon rate of fire affect the interval duration;>=_Blast damage: 60; = Projectiles: 4 per 0.5s interval; = Rate of fire: 2 /s
+Thermal_Lance,gear,1,weapon,1,1,7,Blaster;Split_Shot;Railgun;Grenade;Pulse;Flak;Salvo;Thermal_Lance;Blade;Swords;Vortex;Torrent;Dart,,,>+ Charge up and sustain a focused lance of heat to burn targets and make them vulnerable to further damage;>+ While charging` also fires twisting spark projectiles that ignite targets;>+ Thermal Lance applies 10% vulnerability /s` and each spark applies 0.5% vulnerability to targets;>+_Vulnerability increases the damage targets take from all sources. After targets stop receiving vulnerability for one second` the effect falls off over time;>= Modifiers to blast radius and weapon rate of fire affect Thermal Lance charge rate;>=_-20% thrust and -35% rotation speed while charging;>=_Damage: Thermal Lance damage scales with its charge level; = Spark damage: 6; = Spark count: 1; = Spark rate of fire: 7.5 /s
+Blade,gear,1,weapon,1,1,8,Blaster;Split_Shot;Railgun;Grenade;Pulse;Flak;Salvo;Thermal_Lance;Blade;Swords;Vortex;Torrent;Dart,,,>+ Deploy a bladed drone to shred targets;>+ Blades automatically return to their source;>+ Blades count as both a weapon and a construct;>+_Blades deployed by you are larger` deploy faster` and fire submunitions;>= Blades deployed by you must be assembled and cannot exceed your construct limit;>=_Blades not deployed by you have their damage reduced by -33%;>=_Type: Standard Construct; = Construct limit: Increased by your weapon projectile count; = Damage: 50; = Projectiles: 1; = Submunition damage: 50% of base damage; = Hull: 70; = Rate of Fire: 0.8 /s; = Assembly time: 1.5 seconds. Modifiers to weapon rate of fire affect assembly time
+Swords,gear,1,weapon,1,1,9,Blaster;Split_Shot;Railgun;Grenade;Pulse;Flak;Salvo;Thermal_Lance;Blade;Swords;Vortex;Torrent;Dart,,,>+ Assemble and wield a pair of monomolecular double-edged swords;>+ Attack speed scales with rate of fire modifiers to both weapons and constructs. Modifiers above +100% increase damage instead of attack speed;>+ Damage increases as your speed does and scales with 25% of crash damage modifiers;>+_While attacking` swords wielded by you destroy enemy projectiles and explosives and retaliate with spark projectiles` the damage and number of which are determined by the damage of the destroyed projectile;>=_Type: Advanced construct; = Construct limit: 1 pair. Additional cannons increase pairs; = Damage: (150 + 5 per your level) x 2; = Spark damage: 50% of base damage; = Hull: 100; = Rate of Fire: 0.75 /s; = Assembly time: 4 seconds
+Vortex,gear,1,weapon,1,1,10,Blaster;Split_Shot;Railgun;Grenade;Pulse;Flak;Salvo;Thermal_Lance;Blade;Swords;Vortex;Torrent;Dart,,,>+ Charge up and release a slow-moving` roiling vortex;>+ Targets are drawn into the vortex` receiving burn damage;>+_While traveling` large vortexes release energy bolts that burn nearby targets. The frequency and damage of these bolts is proportional to the size of the vortex;>-_While charging` you take ramping hull self-damage scaling with the size of the vortex;>= -20% thrust while charging;>=_Added weapon projectiles increase Vortex degradation rate;>=_Burn damage: Vortex damage scales with its charge level; = Projectiles: 1; = Rate of Fire: Modifiers to blast radius` weapon projectile size` and weapon rate of fire affect charge rate
+Torrent,gear,1,weapon,1,1,11,Blaster;Split_Shot;Railgun;Grenade;Pulse;Flak;Salvo;Thermal_Lance;Blade;Swords;Vortex;Torrent;Dart,,,>+_Deploy a close-range` widespread` rapid-fire lattice of energy;>= Projectiles travel in waves and degenerate over time;>=_-20% thrust while firing;>=_Damage: 20; = Projectiles: 3 x 2; = Rate of fire: 12 /s
+Dart,gear,1,weapon,1,1,12,Blaster;Split_Shot;Railgun;Grenade;Pulse;Flak;Salvo;Thermal_Lance;Blade;Swords;Vortex;Torrent;Dart,,,>+ Fire a caustic projectile that deals additional blast damage on hit and remains lodged in the target;>+ Lodged darts do not ignite targets` but deal burn damage over a 2 second duration;>+ Each dart deals +1% burn damage per dart currently lodged in the target;>+_Darts penetrate targets that are destroyed on hit;>=_Modifiers to weapon projectile size affect Dart burn damage and duration;>=_Damage: 45; = Blast damage: 50% of base damage; = Projectiles: 1; = Rate of fire: 2.5 /s
+Standard_Shield,gear,1,shield,2,1,0,Standard_Shield;Halo;Temporal;Reflect;Warp;Shockwave;Amp;Bastion;Orbital;Siphon;Rapid_Reconstruction,,,>=_Shields: 100; = Cooldown: 6.5 seconds
+Halo,gear,1,shield,2,1,1,Standard_Shield;Halo;Temporal;Reflect;Warp;Shockwave;Amp;Bastion;Orbital;Siphon;Rapid_Reconstruction,,,>+ A searing-hot ring burns targets within its effect radius for 300 damage /s;>+_Targets that take burn damage are ignited. Unless otherwise stated` ignited targets take 120 burn damage per second for 3 seconds;>=_You take shield self-damage while Halo burns targets;>=_Shields: 100; = Cooldown: 6.5 seconds
+Temporal,gear,1,shield,2,1,2,Standard_Shield;Halo;Temporal;Reflect;Warp;Shockwave;Amp;Bastion;Orbital;Siphon;Rapid_Reconstruction,,,>+_Targets and enemy projectiles within the shield effect radius are greatly slowed;>=_Shields: 75; = Cooldown: 7 seconds
+Reflect,gear,1,shield,2,1,3,Standard_Shield;Halo;Temporal;Reflect;Warp;Shockwave;Amp;Bastion;Orbital;Siphon;Rapid_Reconstruction,,,>+ Reflects enemy projectiles with boosted power;>+ Enemies within the shield effect radius are targeted;>+ +1100% damage to affected enemy weaponry;>+_+50% velocity to affected enemy projectiles;>=_Shields: 120; = Cooldown: 7.5 seconds
+Warp,gear,1,shield,2,1,4,Standard_Shield;Halo;Temporal;Reflect;Warp;Shockwave;Amp;Bastion;Orbital;Siphon;Rapid_Reconstruction,,,>+ When destroyed` this shield teleports the bearer forward a distance equal to the shield effect radius;>+ Creates a deadly pulse at origin and destination points` dealing 750 blast damage each;>+_If your shield breaks while it protects you` you will be intangible for 0.75s while teleporting. In this state` you may control the position of the destination point;>=_Shields: 90; = Cooldown: 6 seconds
+Shockwave,gear,1,shield,2,1,5,Standard_Shield;Halo;Temporal;Reflect;Warp;Shockwave;Amp;Bastion;Orbital;Siphon;Rapid_Reconstruction,,,>+ Shockwave releases waves that ebb and flow` pushing targets and projectiles around it;>+ When your shield resets after breaking` Shockwave releases a forceful wave which deals 120 blast damage and applies +25% vulnerability to targets it hits;>+_Vulnerability increases the damage targets take from all sources. After targets stop receiving vulnerability for one second` the effect falls off over time;>=_Shields: 60; = Cooldown: 7 seconds
+Amp,gear,1,shield,2,1,6,Standard_Shield;Halo;Temporal;Reflect;Warp;Shockwave;Amp;Bastion;Orbital;Siphon;Rapid_Reconstruction,,,>+ While Amp is active` +20% thrust and total weapon damage;>+ Damage is further boosted for each threat inside the shield effect radius;>+_Maximum damage bonus is +100%` modified by shield effect power;>=_Shields: 50; = Cooldown: 6 seconds
+Bastion,gear,1,shield,2,1,7,Standard_Shield;Halo;Temporal;Reflect;Warp;Shockwave;Amp;Bastion;Orbital;Siphon;Rapid_Reconstruction,,,>+ Deploy an arc-shaped` regenerative physical barrier;>+ Bastion has innate regeneration that scales with your shield effect power;>+ While Bastion protects you` it converts blocked damage to stored energy` granting hull damage resistance;>+ When you take hull damage the energy is discharged in a wave` dealing proportional blast damage;>+_Modifiers to both shields and constructs affect Bastion;>=_You cannot deploy or assemble more than 1 Bastion Shield;>-_Bastion cannot prevent direct hull damage;>=_Type: Advanced Construct; = Shields: 120. Affected by modifiers to construct hull; = Crash Damage: Inherited from your body gear. Affected by modifiers to construct damage; = Cooldown: 15 seconds. Affected by modifiers to construct assembly speed. Cooldown only begins after breaking and cannot be interrupted
+Orbital,gear,1,shield,2,1,8,Standard_Shield;Halo;Temporal;Reflect;Warp;Shockwave;Amp;Bastion;Orbital;Siphon;Rapid_Reconstruction,,,>+ Your shield is orbited by 3 energy orbs;>+ The orbs release a damaging pulse when they touch targets` at a frequency that scales with your shield cooldown;>+ Damage dealt to you or your shield increases the charge of the orbs` increasing their size and damage;>+_At a certain charge threshold` the orbs collide with enemy projectiles` degenerating their damage and size or destroying them outright;>=_The orb charge falls off over time;>=_Shields: 110; = Cooldown: 7.5 seconds
+Siphon,gear,1,shield,2,1,9,Standard_Shield;Halo;Temporal;Reflect;Warp;Shockwave;Amp;Bastion;Orbital;Siphon;Rapid_Reconstruction,,,>+ Siphon deals 120 base damage /s divided between enemies within its radius` recovering 1.5% of this damage as shields;>+ While Siphon deals damage` your shield effect power and shield effect radius are increased over time` up to a maximum of +40%;>+_Siphon deals +400% damage to enemy shields;>=_While Siphon is dealing no damage` this effect falls off over time;>=_Shields: 100; = Cooldown: 7 seconds
+Standard_Body,gear,1,body,3,1,0,Standard_Body;Assault;Spectre;Sentinel;Engineer;Firefly;Hullbreaker;Carrier;Architect;Battery;Viper;Courser;Research;Leviathan,,,>=_Hull: 100; = Thrust: 100
+Assault,gear,1,body,3,1,1,Standard_Body;Assault;Spectre;Sentinel;Engineer;Firefly;Hullbreaker;Carrier;Architect;Battery;Viper;Courser;Research;Leviathan,,,>+ When you fire your weapon` it has a 8% chance of being empowered;>+_15% improved weapon rate of fire` weapon spread` and projectile velocity;>=_-10% maximum shields;>=_Hull: 90; = Thrust: 110
+Spectre,gear,1,body,3,1,2,Standard_Body;Assault;Spectre;Sentinel;Engineer;Firefly;Hullbreaker;Carrier;Architect;Battery;Viper;Courser;Research;Leviathan,,,>+ You cloak over time` becoming invisible to enemies when fully cloaked;>+ You gain up to +300% total weapon damage when you fire based on how cloaked you are;>+ Firing your weapon or moving quickly causes you to rapidly decloak;>+ You will decloak instantly when you deploy a construct or use an active mobility power;>+_+1% cloak rate and cloaked total weapon damage per your level;>=_Hull: 100; = Thrust: 130
+Sentinel,gear,1,body,3,1,3,Standard_Body;Assault;Spectre;Sentinel;Engineer;Firefly;Hullbreaker;Carrier;Architect;Battery;Viper;Courser;Research;Leviathan,,,>+ +25% shield effect radius;>+ +10% shield effect power;>+_+10% shield damage resistance;>=_-10% weapon rate of fire;>=_Hull: 100; = Thrust: 100
+Engineer,gear,1,body,3,1,4,Standard_Body;Assault;Spectre;Sentinel;Engineer;Firefly;Hullbreaker;Carrier;Architect;Battery;Viper;Courser;Research;Leviathan,,,>+ +2 limit to basic and standard constructs;>+ +1 limit to advanced constructs;>+_+2% construct assembly speed for each unassembled standard and advanced construct;>=_-10% maximum shields;>=_Hull: 90; = Thrust: 100
+Firefly,gear,1,body,3,1,5,Standard_Body;Assault;Spectre;Sentinel;Engineer;Firefly;Hullbreaker;Carrier;Architect;Battery;Viper;Courser;Research;Leviathan,,,>+ Blazing thrusters burn targets for 1000 damage /s;>+ Modifiers to thrust also affect thruster size;>+ +15% self-damage resistance;>+_+15% hull crash damage resistance;>=_Hull: 100; = Thrust: 140
+Hullbreaker,gear,1,body,3,1,6,Standard_Body;Assault;Spectre;Sentinel;Engineer;Firefly;Hullbreaker;Carrier;Architect;Battery;Viper;Courser;Research;Leviathan,,,>+ Crash damage to targets is boosted by high speeds;>+ When crashing head on` you penetrate destroyed targets;>+ +65% hull crash damage resistance;>+_+15% recovery;>= -25% maximum shields;>=_-25% weapon rate of fire;>=_Hull: 100; = Thrust: 130
+Carrier,gear,1,body,3,1,7,Standard_Body;Assault;Spectre;Sentinel;Engineer;Firefly;Hullbreaker;Carrier;Architect;Battery;Viper;Courser;Research;Leviathan,,,>+ You automatically assemble and deploy Swarm Constructs` which apply vulnerability to targets;>+ While a damaged shield protects you` a portion of your Swarm Constructs are assigned to recover your shields;>+ While your shield is down or you have no shield` Swarm Constructs gain increased movement speed and rate of fire;>+ +15% maximum shields;>+ +250% crash damage to targets;>+_Resists knockback;>=_Hull: 115; = Thrust: 75;>=_Swarm Constructs:; = Type: Basic construct. Rarely created as standard or advanced constructs with improved abilities; = Construct limit: 4 + 1 for every 2 of your levels; = Hull: 8; = Damage: 8. Applies +0.25% vulnerability; = Rate of fire: 1.5 /s; = Assembly time: 1 second
+Architect,gear,1,body,3,1,8,Standard_Body;Assault;Spectre;Sentinel;Engineer;Firefly;Hullbreaker;Carrier;Architect;Battery;Viper;Courser;Research;Leviathan,,,>-_You can deploy only 1 construct at a time;>+ Your constructs have +50% improved damage` rate of fire` and assembly speed;>+ Your constructs have +30% maximum hull;>+_Your constructs have +30% mine effect;>= Your constructs have +20% size;>=_You may manually self-destruct an active construct or do so by deploying a new one;>=_Hull: 120; = Thrust: 100
+Battery,gear,1,body,3,1,9,Standard_Body;Assault;Spectre;Sentinel;Engineer;Firefly;Hullbreaker;Carrier;Architect;Battery;Viper;Courser;Research;Leviathan,,,>+ +3 weapon projectiles;>+ +15% weapon damage and weapon projectile size;>+ -50% weapon spread;>+ +50% crash damage to targets;>+_Resists knockback;>= Your weapon fires from two broadside cannons` and your projectiles are divided between them;>=_-15% weapon rate of fire;>=_Hull: 125; = Thrust: 75
+Viper,gear,1,body,3,1,10,Standard_Body;Assault;Spectre;Sentinel;Engineer;Firefly;Hullbreaker;Carrier;Architect;Battery;Viper;Courser;Research;Leviathan,,,>+ When you take a hull hit` you disgorge Venom Strike projectiles toward the offender;>+ Venom Strike projectiles deal 90 burn damage /s;>+ When you crash head-on` you release up to 24 additional Venom Strike projectiles` increased by +2% per your level. This effect strengthens the longer you have not crashed head-on` up to 10 seconds` and has a 2-second cooldown;>+ +50% head-on crash damage resistance;>+_+50% total ignite damage;>=_Hull: 110; = Thrust: 110
+Courser,gear,1,body,3,1,11,Standard_Body;Assault;Spectre;Sentinel;Engineer;Firefly;Hullbreaker;Carrier;Architect;Battery;Viper;Courser;Research;Leviathan,,,>+ +3 weapon projectiles;>+ +10% weapon rate of fire;>+_-60% weapon spread;>= Your weapon fires from two broadside cannons` and your projectiles are divided between them;>=_-10% weapon damage` blast radius` and projectile size;>=_Hull: 100; = Thrust: 140
+Research,gear,1,body,3,1,12,Standard_Body;Assault;Spectre;Sentinel;Engineer;Firefly;Hullbreaker;Carrier;Architect;Battery;Viper;Courser;Research;Leviathan,,,>+ Gain the ability to banish mods from the mod pool by spending rerolls;>+ +1% total maximum hull and shields for each reroll spent by banishing;>+ Increased distance of orb and power-up attraction;>+ Power-ups have a chance to drop from destroyed enemies;>+_Power-ups last twice as long;>= -15% maximum shields;>=_Wild Mods cost 2 rerolls to banish;>=_Hull: 85; = Thrust: 100
+Leviathan,gear,1,body,3,1,13,Standard_Body;Assault;Spectre;Sentinel;Engineer;Firefly;Hullbreaker;Carrier;Architect;Battery;Viper;Courser;Research;Leviathan,,,>= You have 10 base body segments;>=_You have +1 segment for each of your levels;>+ Segments take -75% damage from targets and enemies;>+ Segments additionally take -75% burn damage and crash damage from enemies;>+ +0.5% global damage per segment;>+ +0.5% knockback resistance per segment;>+_The faster a segment is rotating` the more crash damage is dealt` up to +100%;>=_Hull: 60 + 2 per body segment; = Thrust: 100
+Velocity,mod,2,weapon,1,15,1,,,Snipe;Calibrate;Incendiary_Strike,>+_+20% weapon projectile velocity;>+_+5% weapon damage
+Snipe,mod,2,weapon,1,15,2,,Velocity,Incendiary_Strike;Warp_Strike,>+_Your weapon projectiles deal more total damage the farther they have traveled` up to a maximum of +80%;>+_+20% weapon projectile velocity
+Calibrate,mod,2,weapon,1,15,3,,Velocity,Incendiary_Strike;Saturation_Fire,>+_Your weapon calibrates over time;>+_Calibrating improves your weapon projectiles' spread` total targeting and velocity;>=_Calibration resets quickly while your weapon is on cooldown
+Incendiary_Strike,mod,2,weapon,1,15,4,,Velocity;Snipe;Calibrate,,>+_Targets hit by your weapon are ignited for 50% of the hit's damage /s;>+_This effect does not stack with itself. Hitting the target again for greater damage will reset the ignite duration and apply the stronger ignite
+Rapid_Fire,mod,2,weapon,1,7,1,,,Burst_Fire;Warpath;Siege_Weaponry,>+_+15% weapon rate of fire
+Burst_Fire,mod,2,weapon,1,7,2,,Rapid_Fire,Siege_Weaponry;Barrage,>+_Your weapon rapidly fires and then incurs a cooldown equal to the cumulative cooldown of the shots fired;>+_+2 burst fire;>+_+20% weapon rate of fire;>=_+0.04 seconds flat rate of fire delay between bursts
+Warpath,mod,2,weapon,1,7,3,,Rapid_Fire,Siege_Weaponry;Leaf_on_the_wind;Strafing_Strikes,>+_Gain a War Stack whenever you defeat an enemy;>+_+0.75% total weapon rate of fire and thrust for each stack` up to +30%;>=_Stacks quickly diminish over time
+Siege_Weaponry,mod,2,weapon,1,7,4,,Rapid_Fire;Burst_Fire;Warpath,Saturation_Fire,>+_Your total weapon rate of fire increases each time you fire consecutively` or while charging your weapon;>=_-60% total thrust while firing;>-_You take ramping hull self-damage when you fire your weapon consecutively
+Volley,mod,2,weapon,1,8,1,,,Focus_Fire;Firing_Array;Fusillade,>+_+2 weapon projectiles;>=_-20% weapon projectile blast radius and total projectile damage;>=_-10% weapon projectile size and total projectile velocity;>=_+20% weapon spread
+Focus_Fire,mod,2,weapon,1,8,2,,Volley,Fusillade;Barrage,>+_-40% total weapon spread
+Firing_Array,mod,2,weapon,1,8,3,,Volley,Fusillade,>+_+20% total weapon projectile damage and blast radius for your central projectile. Other weapon projectiles also receive adjustments to total projectile damage and blast radius` incrementally decreasing to 0% for your outermost projectiles;>+_+30% total weapon projectile size for your central projectile. Your other weapon projectiles also receive adjustments to total projectile size` incrementally decreasing to -30% for your outermost projectiles;>=_+10% weapon spread
+Fusillade,mod,2,weapon,1,8,4,,Volley;Focus_Fire;Firing_Array,,>+_Doubles base weapon projectiles;>+_+1 weapon projectile;>=_-15% weapon projectile blast radius and total projectile damage;>=_-10% weapon projectile size and total projectile velocity;>=_+15% weapon spread
+Magnitude,mod,2,weapon,1,0,1,,,Payload;Splinter;Charged_Shot;Infuse,>+_+20% weapon projectile size;>+_+15% weapon damage;>+_+5% weapon blast radius
+Payload,mod,2,weapon,1,0,2,,Magnitude,Charged_Shot;Antimatter_Rounds;Singular_Strike,>+_+30% weapon damage;>+_+12% weapon projectile size;>+_+5% weapon blast radius;>=_-12% weapon rate of fire
+Splinter,mod,2,weapon,1,0,3,,Magnitude,Charged_Shot,>+_Your weapon projectiles splinter into weaker mini-projectiles when destroyed;>+_Weapon projectile size and count affect the number of splinters per projectile;>=_-15% weapon rate of fire
+Charged_Shot,mod,2,weapon,1,0,4,,Magnitude;Payload;Splinter,Rancor;Charged_Mines;Charged_Shields,>+_Hold fire to charge your weapon;>+_Charging improves total weapon damage` projectile velocity` projectile size` and blast radius. Release fire to unleash your attack;>+_For weapons with more than 1 base projectile` charging improves projectile count;>=_Modifiers to weapon rate of fire affect charge rate;>=_For weapons that charge innately` Charged Shot increases charge rate along with any charge costs;>=_-20% thrust while charging
+Blast_Radius,mod,2,weapon,1,1,1,,,High_Explosive;Concentrated_Blast;Rupture,>+_+10% blast radius;>+_Weapon projectiles that don't already explode deal 15% damage as blast damage to other targets when they're destroyed on impact
+High_Explosive,mod,2,weapon,1,1,2,,Blast_Radius,Rupture,>+_+20% blast radius
+Concentrated_Blast,mod,2,weapon,1,1,3,,Blast_Radius,Rupture;Antimatter_Rounds,>+_+35% blast damage;>=_-30% blast radius
+Rupture,mod,2,weapon,1,1,4,,Blast_Radius;High_Explosive;Concentrated_Blast,Deflagration,>+_Enemies rupture when destroyed` dealing blast damage to other nearby targets;>+_Rupture damage is equal to 3% of the destroyed enemy's maximum hull
+Targeting,mod,2,weapon,1,14,1,,,Guidance;Homing_Strike;Convergence,>+_Adds or improves weapon targeting
+Guidance,mod,2,weapon,1,14,2,,Targeting,Convergence,>+_Greatly improves weapon targeting;>=_-20% total weapon projectile velocity;>=_-5% weapon rate of fire
+Homing_Strike,mod,2,weapon,1,14,3,,Targeting,Convergence,>+_Firing your weapon launches a pair of smaller weapon projectile from your broadsides. Launches an additional pair for every 5 of your weapon projectiles;>+_Homing strike projectiles have greatly improved targeting and don't degenerate as quickly;>=_Homing strike projectiles have -70% total damage and -60% total blast radius and velocity;>=_+10% weapon spread
+Convergence,mod,2,weapon,1,14,4,,Targeting;Guidance;Homing_Strike,,>+_Further improves weapon targeting;>+_+2 weapon projectiles;>=_-15% weapon projectile velocity` rate of fire` and total projectile size;>=_+75% weapon spread
+Candescence,mod,2,weapon,1,21,1,,,Corrosion;Purge;Purification;Dying_Star;Burnout_Reactors,>+_+20% burn damage
+Corrosion,mod,2,weapon,1,21,2,,Candescence,Purification,>+_Your damage applies Corrosive Stacks to targets` igniting them for 2 burn damage /s per stack;>+_When an enemy affected by Corrosive Stacks is destroyed` it distributes its stacks to nearby targets. Additional stacks are distributed based on the maximum hull of the destroyed enemy;>=_Corrosive Stacks decay over time` more rapidly with more stacks
+Purge,mod,2,weapon,1,21,3,,Candescence,Purification;Deflagration,>+_Dealing crash damage head on to an ignited enemy will remove any ignites and trigger Purge` dealing blast damage to nearby targets;>+_Purge deals damage equal to the combined ignite damage the target would have taken;>+_Purge's duration depends on the damage dealt` with diminishing returns;>+_Purge can be triggered on any one target every 2 seconds
+Purification,mod,2,weapon,1,21,4,,Candescence;Corrosion;Purge,,>+_+20% burn damage;>+_+20% ignite damage;>+_0.4 hull and shields recovered /s for each ignited enemy` up to 5 enemies;>+_If you have no shield` your recovery from Purification is doubled;>=_-20% weapon damage
+Skirmish,mod,2,weapon,1,22,1,,,Blitz;Terminate;Essence_Sap,>+_After you fire your weapon` targets take +50% total crash damage;>+_When you hit a target with crash damage` your next weapon attack gains +50% total weapon damage;>+_+25% crash damage to targets;>+_+5% thrust
+Blitz,mod,2,weapon,1,22,2,,Skirmish,Essence_Sap,>+_Targets at 95% hull or more take +20% total damage from weapon hits and crash damage` once;>+_+5% weapon damage
+Terminate,mod,2,weapon,1,22,3,,Skirmish,Essence_Sap,>+_Targets at 12% of their maximum hull or less are destroyed by weapon or crash damage;>+_+5% weapon rate of fire
+Essence_Sap,mod,2,weapon,1,22,4,,Skirmish;Blitz;Terminate,,>+_When you damage an enemy` store 1% of your damage as Essence. Essence recovers your hull over time;>=_Essence recovery rate is 10% of your maximum hull /s;>=_Stored Essence cannot exceed 5% of your maximum hull;>-_Your hull cannot regenerate
+Hull_Strength,mod,2,body,2,23,1,,,Absorption;Juggernaut;Force_Armor,>+_+20% maximum hull
+Absorption,mod,2,body,2,23,2,,Hull_Strength,Force_Armor;Rancor,>+_+3 plating;>+_Plating reduces hull damage taken by a flat value` providing protection against rapid light damage;>=_Plating cannot reduce burn damage or self-damage` and it cannot reduce damage below 1
+Juggernaut,mod,2,body,2,23,3,,Hull_Strength,Force_Armor;Singular_Strike,>+_+25% maximum hull;>+_+40% crash damage and knockback to targets;>+_+20% crash knockback resistance;>=_+20% size and drone orbit radius;>=_-25% thrust
+Force_Armor,mod,2,body,2,23,4,,Hull_Strength;Absorption;Juggernaut,,>+_+10% hull damage resistance;>+_+20% crash knockback to targets;>+_+20% crash knockback resistance;>+_When you crash via a direct hit on your hull` you deal 25% of your crash damage as blast damage to nearby targets
+Regeneration,mod,2,body,2,24,1,,,Regenerative_Shields;Rapid_Reconstruction;Adrenal_Module,>+_+40% regeneration;>+_Increases the rate at which your hull is passively restored over time;>+_Hull regenerates at a rate proportional to maximum hull
+Regenerative_Shields,mod,2,body,2,24,2,Rapid_Reconstruction,Regeneration,Adrenal_Module,>+_Adds passive shield regeneration;>+_Shields regenerate at a rate proportional to maximum shields;>+_+10% regeneration;>=_With shields up` shields regenerate at 75% effect;>=_With shields up` hull regenerates at 50% effect;>=_With shields down` hull regenerates at 100% effect
+Rapid_Reconstruction,mod,2,body,2,24,3,Regenerative_Shields;Emergency_Systems;Gemini_Protocol;Conversion;Shield_Durability;Reflexive_Shields;Barrier;Omni_Shield;Shield_Cooldown;Volatile_Shields;Flash_Shielding;Discharge;Shield_Effect_Radius;Radiant_Shields;Focused_Shields;Weaponized_Shields;Standard_Shield;Halo;Temporal;Reflect;Warp;Shockwave;Amp;Bastion;Orbital;Siphon;Shielded_Constructs,Regeneration,Adrenal_Module,>+_+100% regeneration;>+_+50 base hull;>+_+2 plating;>-_You have no shield;>=_Banishes all non-Wild shield upgrades from the upgrade pool and returns an upgrade point if you've purchased shield gear
+Adrenal_Module,mod,2,body,2,24,4,,Regeneration;Regenerative_Shields;Rapid_Reconstruction,,>+_Targets take more global damage the more damaged you are` up to +50%;>=_This bonus averages damage proportions of both your hull and your shields
+Improved_Thrusters,mod,2,body,2,16,1,,,Deadly_Wake;Streamline;Blink,>+_+25% thrust
+Deadly_Wake,mod,2,body,2,16,2,,Improved_Thrusters,Blink;Tempest_Break,>+_Your thrusters leave behind a trail that burns targets for 300 damage /s
+Streamline,mod,2,body,2,16,3,,Improved_Thrusters,Blink;Leaf_on_the_wind,>+_+25% thrust;>+_-10% size and drone orbit radius;>=_-10% maximum hull;>=_-20% crash damage and knockback to targets;>=_-20% crash knockback resistance
+Blink,mod,2,body,2,16,4,,Improved_Thrusters;Deadly_Wake;Streamline,Warp_Strike;Void_Slice,>+_Gain the ability to teleport ahead of you` becoming intangible for a moment;>+_When you reappear` you push away surrounding targets and deal 100 blast damage;>=_Blink has a 1.5-second cooldown
+Stabilization,mod,2,body,2,17,1,,,Agility;Power_Reserves;Strafe;Celestial_Surge,>+_Gain the ability to stabilize your momentum on command;>+_At low velocities` acts as a weak reverse-thrust;>+_+5% thrust
+Agility,mod,2,body,2,17,2,,Stabilization,Strafe,>+_+30% rotation speed
+Power_Reserves,mod,2,body,2,17,3,,Stabilization,Strafe,>+_+40% resistance to mobility reductions from firing your weapon
+Strafe,mod,2,body,2,17,4,,Stabilization;Agility;Power_Reserves,Void_Slice;Strafing_Strikes;Apotheosis,>+_Gain the ability to quickly dart forward` backward` or laterally;>+_+10% thrust;>=_Strafe has a 1.5 second cooldown
+Adaptive_Armor,mod,2,shield,3,25,1,,,Channeling;Rebuke;Core_Shielding,>+_When you take damage` you gain Armor Stacks;>+_Armor Stacks each provide 1% damage resistance` with slight diminishing returns;>+_Harder hits grant multiple Armor Stacks;>+_Armor Stacks decay after 2.5 seconds
+Channeling,mod,2,shield,3,25,2,,Adaptive_Armor,Core_Shielding,>+_Armor Stacks improve total regeneration` at +1% per stack;>+_Armor Stacks improve total shield effect power` at +1% per stack;>+_+20% Armor Stack duration
+Rebuke,mod,2,shield,3,25,3,,Adaptive_Armor,Core_Shielding,>+_Armor Stacks launch at enemies when you fire` deal blast damage on impact` and apply 2.5% vulnerability;>+_Armor Stacks deal additional blast damage for each other Armor Stack;>+_+80% Armor Stack duration
+Core_Shielding,mod,2,shield,3,25,4,,Adaptive_Armor;Channeling;Rebuke,Dying_Star,>+_+20% self-damage resistance;>+_+20% Armor Stack duration;>+_+5 base hull and base shields
+Kinetic_Boost,mod,2,shield,3,18,1,,,Aegis;Celestial_Lance;Emergency_Systems;Apotheosis,>+_Global damage increases as your speed does
+Aegis,mod,2,shield,3,18,2,,Kinetic_Boost,Emergency_Systems;Sanctuary,>+_When you're not thrusting` +15% total hull and shield damage resistance;>=_Aegis takes 2.5 seconds to reach full power
+Celestial_Lance,mod,2,shield,3,18,3,,Kinetic_Boost,Emergency_Systems;Celestial_Surge,>+_While moving at high speeds` create a searing aura that burns both you and nearby targets;>=_Aura size` aura burn damage` and self-damage are proportional to your speed;>-_Aura burn damage and self-damage ramp up as long as you remain at high speeds
+Emergency_Systems,mod,2,shield,3,18,4,Rapid_Reconstruction,Kinetic_Boost;Aegis;Celestial_Lance,,>+_If your shield breaks while it protects you` trigger Emergency Systems;>+_Emergency Systems grant damage and collision immunity for 0.8 seconds;>+_Emergency Systems grant +25% regeneration
+Efficiency,mod,2,shield,3,19,1,,,Gemini_Protocol;Conversion;Regression,>+_While you're not firing` +20% total regeneration;>+_While you're not firing` 20% faster total shield cooldown
+Gemini_Protocol,mod,2,shield,3,19,2,Rapid_Reconstruction,Efficiency,Regression,>+_While your shield protects you` damage is divided evenly between your hull and your shields` if enough of each is available.;>+_While your shield protects your constructs` damage is divided evenly between your construct's hull and your shields` if enough of each is available.
+Conversion,mod,2,shield,3,19,3,Rapid_Reconstruction,Efficiency,Regression,>+_+5 base hull and base shields;>=_Convert 30% of your maximum hull to your maximum shields` or vice versa;>=_The lesser of the two is converted to the greater;>=_Conversion occurs after all other hull and shield calculations
+Regression,mod,2,shield,3,19,4,,Efficiency;Gemini_Protocol;Conversion,,>+_+1 level;>=_Banish all tier 1 mods currently offered to you;>=_-4% size and friction for each mod banished in this way;>=_A tier 1 mod is a mod within a mod tree which has no predecessor;>-_Banishing a mod removes it from the mod pool permanently
+Shield_Durability,mod,2,shield,3,26,1,Rapid_Reconstruction,,Reflexive_Shields;Barrier;Omni_Shield,>+_+20% maximum shields
+Reflexive_Shields,mod,2,shield,3,26,2,Rapid_Reconstruction,Shield_Durability,Omni_Shield,>+_When you take a shield hit` your shield discharges energy in the direction of the offender` dealing blast damage;>+_+5% maximum shields
+Barrier,mod,2,shield,3,26,3,Rapid_Reconstruction,Shield_Durability,Omni_Shield;Sanctuary,>+_If a hit to your shields exceeds 25 damage` that damage is reduced to 25;>+_+5% maximum shields;>=_5% slower shield cooldown
+Omni_Shield,mod,2,shield,3,26,4,Rapid_Reconstruction,Shield_Durability;Reflexive_Shields;Barrier,,>+_+55 base shields;>+_+15% shield damage resistance;>+_+15% shield effect power;>+_While your shield is on cooldown` it has greater resistance to cooldown delays from taking damage;>-_-85% total maximum hull
+Shield_Cooldown,mod,2,shield,3,20,1,Rapid_Reconstruction,,Volatile_Shields;Flash_Shielding;Discharge,>+_20% faster shield cooldown
+Volatile_Shields,mod,2,shield,3,20,2,Rapid_Reconstruction,Shield_Cooldown,Discharge,>+_When your shield breaks` it discharges violently` devastating nearby targets for 1000 blast damage;>+_+5% maximum shields
+Flash_Shielding,mod,2,shield,3,20,3,Rapid_Reconstruction,Shield_Cooldown,Discharge;Tempest_Break,>+_25% faster shield cooldown;>=_-25% maximum shields
+Discharge,mod,2,shield,3,20,4,Rapid_Reconstruction,Shield_Cooldown;Volatile_Shields;Flash_Shielding,Infuse,>+_When you fire` your shield discharges bolts of energy that burn nearby targets;>+_Discharge deals more damage and has greater reach with slower-firing weapons;>-_You take shield self-damage when you fire
+Shield_Effect_Radius,mod,2,shield,3,27,1,Rapid_Reconstruction,,Radiant_Shields;Focused_Shields;Weaponized_Shields,>+_+25% shield effect radius;>+_+10% shield effect power;>+_Enhances shield effects and attacks
+Radiant_Shields,mod,2,shield,3,27,2,Rapid_Reconstruction,Shield_Effect_Radius,Weaponized_Shields,>+_+50% shield effect radius;>=_10% slower shield cooldown;>=_-10% maximum shields
+Focused_Shields,mod,2,shield,3,27,3,Rapid_Reconstruction,Shield_Effect_Radius,Weaponized_Shields;Charged_Shields,>+_+25% shield effect power;>+_+5% maximum shields;>=_-20% shield effect radius
+Weaponized_Shields,mod,2,shield,3,27,4,Rapid_Reconstruction,Shield_Effect_Radius;Radiant_Shields;Focused_Shields,,>+_Adds a weaponized shield effect to any shield;>+_Targets within the weaponized effect radius take +20% total damage` modified by shield effect power
+Mines,mod,2,construct,4,2,1,,,Minefield;Loaded_Mines;Retribution;Mortar,>+_Assemble and deploy mines that detonate when an enemy is within their trigger radius` or after 10 seconds` showering a large area with bomblets that deal blast damage;>=_Type: Basic construct; = Construct limit: 3; = Hull: 25; = Blast damage: 250; = Bomblet blast damage: 50% of base damage; =_Bomblet count: 6 - 9; = Assembly time: 2 seconds
+Minefield,mod,2,construct,4,2,2,,Mines,Retribution,>+_Your mines are deployed all at once in a cluster;>+_Your mines cause a chain reaction when they detonate` increasing total mine damage and total mine effect by 4% for each mine detonated;>+_+3 mine construct limit;>+_+50% mine assembly speed;>=_-50% mine maximum hull;>=_-20% mine damage` total mine effect` and mine trigger radius
+Loaded_Mines,mod,2,construct,4,2,3,,Mines,Retribution;Charged_Mines,>+_On detonation` instead of creating bomblets` your mines fire your weapon in a radial spread;>=_The number of weapon instances produced by Loaded Mines is determined by your rate of fire and projectile count;>=_For weapons that charge innately` your mines charge your weapon at 75% of your charge rate. Additionally` they constantly take 4 damage /s and pay +100% charge costs;>=_Mine assembly time is doubled
+Retribution,mod,2,construct,4,2,4,,Mines;Minefield;Loaded_Mines,,>+_When you take a hull hit of at least 15% of your maximum hull` you automatically deploy a mine;>+_Mines deployed by Retribution gain +30% total mine damage and total mine effect;>=_If Retribution causes your mines to exceed your mine construct limit` an existing mine is detonated;>=_Retribution has a 0.5-second cooldown
+Drones,mod,2,construct,4,3,1,,,Grace_Protocol;Subsumption;Advanced_Engineering,>+_Assemble and deploy automated drones that orbit you and attack targets;>+_Unlock mod trees for specialized drone types: Assault Drones and Defense Drones;>=_Type: Standard construct; = Construct limit: 3; = Hull: 25; = Damage: 30; = Rate of fire: 2 /s; = Assembly time: 5 seconds
+Grace_Protocol,mod,2,construct,4,3,2,,Drones,Advanced_Engineering,>+_When a drone would be destroyed` it is instead reduced to 1 hull and becomes immune to damage for 1 second. This effect has a 15 second cooldown
+Subsumption,mod,2,construct,4,3,3,,Drones,Advanced_Engineering,>+_You may deploy drones before they are assembled at the cost of your hull and shields;>-_When you deploy an unassembled drone` 10% + 5 of your current hull and shields are removed. This removal cannot be mitigated` but also can not reduce hull or shields below 1
+Advanced_Engineering,mod,2,construct,4,3,4,,Drones;Grace_Protocol;Subsumption,,>+_+1 drone construct limit;>+_+2% drone maximum hull and damage per your level
+Assault_Drones,mod,2,construct,4,4,1,Defense_Drones;Arc_Barrier;Counterpulse;Reconstitution,,Terminal_Directive;Formation_Battalion;Fleet_Commander,>+_Upgrades your drones to assault drones;>+_+20% drone rate of fire;>+_+1 drone construct limit;>+_Gain a new drone formation and the ability to toggle between them;>+_Drones in Formation: Pursuit abandon your side to hunt down enemies and gain +50% total rate of fire;>=_Banishes the "Defense Drones" mod
+Terminal_Directive,mod,2,construct,4,4,2,Defense_Drones;Arc_Barrier;Counterpulse;Reconstitution,Assault_Drones,Fleet_Commander,>+_When a drone would be destroyed` it instead accelerates toward the nearest enemy on a collision course and explodes` dealing blast damage proportional to its maximum hull and speed
+Formation_Battalion,mod,2,construct,4,4,3,Defense_Drones;Arc_Barrier;Counterpulse;Reconstitution,Assault_Drones,Fleet_Commander,>+_Gain a new drone formation and the ability to toggle between them;>+_Drones in Formation: Battalion line up along your flanks and fire ahead of you with beam cannons that penetrate enemy ranks;>+_+100% total damage for drones in this formation;>=_-20% total rate of fire for drones in this formation
+Fleet_Commander,mod,2,construct,4,4,4,Defense_Drones;Arc_Barrier;Counterpulse;Reconstitution,Assault_Drones;Terminal_Directive;Formation_Battalion,,>+_Two of your drones are promoted to commanders;>+_Commanders have +200% damage and hull and apply +1% vulnerability with their attacks;>+_When a commander is destroyed` another is promoted after 2 seconds;>+_+1 drone construct limit
+Defense_Drones,mod,2,construct,4,5,1,Assault_Drones;Terminal_Directive;Formation_Battalion;Fleet_Commander,,Arc_Barrier;Counterpulse;Reconstitution,>+_Upgrades your drones to defense drones;>+_+150% drone maximum hull;>+_Gain a new drone formation and the ability to toggle between them;>+_Drones in Formation: Rampart position themselves between you and the nearest target;>=_Banishes the "Assault Drones" mod
+Arc_Barrier,mod,2,construct,4,5,2,Assault_Drones;Terminal_Directive;Formation_Battalion;Fleet_Commander,Defense_Drones,Reconstitution,>+_Drones will protect you from enemy blast or burn damage if they are between you and the attack
+Counterpulse,mod,2,construct,4,5,3,Assault_Drones;Terminal_Directive;Formation_Battalion;Fleet_Commander,Defense_Drones,Reconstitution,>+_Your drones gain a secondary attack` Counterpulse` that deals 100 blast damage in an area around them and can fire every 3 seconds;>+_Counterpulse charges up its blast radius and damage while not firing` with diminishing returns;>+_Additionally` when your drones take a hit` Counterpulse is triggered. Triggered Counterpulses ignore cooldown
+Reconstitution,mod,2,construct,4,5,4,Assault_Drones;Terminal_Directive;Formation_Battalion;Fleet_Commander,Defense_Drones;Arc_Barrier;Counterpulse,,>+_Your drones regenerate 2% of their maximum hull /s;>+_Your drones create an Armor Fragment power-up when they are destroyed;>+_Armor Fragments provide 15% damage resistance` increasing with the damage sustained by the drone over its life time with diminishing returns;>+_Armor Fragments last for 5 seconds
+Turret,mod,2,construct,4,9,1,,,Point_Defense;War_Machine;Counter_Artillery,>+_Assemble and deploy a rapid-fire machine turret;>=_The turret constantly takes 5 damage /s;>=_Type: Advanced construct; = Construct limit: 1; = Hull: 150; = Damage: 35; = Rate of Fire: 6.5 /s; = Assembly Time: 30 seconds
+Point_Defense,mod,2,construct,4,9,2,,Turret,Counter_Artillery,>+_+4% turret maximum hull per your level;>+_While a turret is nearby` you recover 3 hull and shields /s;>+_+30% shield effect power and shield effect radius for shields protecting a turret
+War_Machine,mod,2,construct,4,9,3,,Turret,Counter_Artillery,>+_+4% turret rate of fire and rotation speed per your level;>+_Turrets fire a pair of missiles for every 2 of your levels. Turret missiles deal blast damage on impact
+Counter_Artillery,mod,2,construct,4,9,4,,Turret;Point_Defense;War_Machine,,>+_Turret bullets collide with enemy projectiles` degenerating their damage and size or destroying them outright;>+_+10% turret maximum hull` rate of fire` rotation speed` and damage
+Ally,mod,2,construct,4,10,1,,,Nanotech_Reconstruction;Echo_Strike;Evolution,>+_Assemble and deploy an advanced` autonomous ally that fires volleys of explosive rounds;>+_Unlock mod trees for specialized ally types: Guardian and Interceptor;>=_Type: Advanced construct; = Construct limit: 1; = Hull: 120; = Damage: 50x3; = Blast damage: 50; = Rate of Fire: 1 /s; = Assembly Time: 25 seconds
+Nanotech_Reconstruction,mod,2,construct,4,10,2,,Ally,Evolution,>+_Your ally regenerates 2% of its maximum hull /s
+Echo_Strike,mod,2,construct,4,10,3,,Ally,Evolution,>+_Ally explosive rounds create an additional` larger blast radius when they're destroyed on impact
+Evolution,mod,2,construct,4,10,4,,Ally;Nanotech_Reconstruction;Echo_Strike,,>+_+1.25% ally maximum hull and +0.75% ally rate of fire per your level;>+_+1 ally explosive round
+Guardian,mod,2,construct,4,12,1,Interceptor;Outmaneuver;Wingman;Overpower,,Nanotech_Dissemination;Decoy_Signal;Medicharge,>+_Upgrades your ally to a guardian;>+_Your guardian recovers the hull of other non-guardian advanced constructs while nearby;>+_Your guardian prioritizes non-enemy targets;>+_+50% guardian maximum hull;>=_Banishes the "Interceptor" mod
+Nanotech_Dissemination,mod,2,construct,4,12,2,Interceptor;Outmaneuver;Wingman;Overpower,Guardian,Medicharge,>+_Guardians redirect 12% of the damage your other standard and advanced construct types take from enemies to themselves as self-damage. This damage is divided among deployed guardians;>+_+50% guardian self-damage resistance;>+_When your guardian is destroyed` it drops a Nanotech Cluster power-up for every 50 of its maximum hull plus the damage it has redirected;>+_Nanotech Clusters grant +30% to construct assembly speed` movement speed` rotation speed` and construct damage for a stacking 3 second duration
+Decoy_Signal,mod,2,construct,4,12,3,Interceptor;Outmaneuver;Wingman;Overpower,Guardian,Medicharge,>+_Your guardian confuses nearby enemies into attacking it instead of you;>+_+50% guardian maximum hull;>+_+25% total guardian size
+Medicharge,mod,2,construct,4,12,4,Interceptor;Outmaneuver;Wingman;Overpower,Guardian;Nanotech_Dissemination;Decoy_Signal,,>+_Your guardian can create and hold up to one Medi-Charge power-up every 15 seconds. Medi-Charges recover 20 hull and shields over 1 second when collected;>+_Modifiers to construct rate of fire affect the cooldown of Medi-Charge;>+_Guardians redirect 40% of the self-damage taken by you and your other standard and advanced construct types to itself. This damage is divided among all deployed guardians
+Interceptor,mod,2,construct,4,11,1,Guardian;Nanotech_Dissemination;Decoy_Signal;Medicharge,,Outmaneuver;Wingman;Overpower,>+_Upgrades your ally to an interceptor;>+_Your interceptor fires your weapon in addition to its own` at a slower rate of fire;>+_+50% interceptor movement speed;>+_+1 interceptor explosive round;>=_Banishes the "Guardian" mod
+Outmaneuver,mod,2,construct,4,11,2,Guardian;Nanotech_Dissemination;Decoy_Signal;Medicharge,Interceptor,Overpower,>+_Your interceptor attempts to dodge enemy attacks and has improved passive attack avoidance;>+_After dodging` your interceptor's explosive rounds gain +700% rate of fire for 0.25 seconds;>=_Outmaneuver has a 2-second cooldown
+Wingman,mod,2,construct,4,11,3,Guardian;Nanotech_Dissemination;Decoy_Signal;Medicharge,Interceptor,Overpower,>+_Your interceptor orbits your nose and shares your facing direction instead of hunting down enemies;>=_-25% interceptor maximum hull;>=_-25% total interceptor rate of fire
+Overpower,mod,2,construct,4,11,4,Guardian;Nanotech_Dissemination;Decoy_Signal;Medicharge,Interceptor;Outmaneuver;Wingman,,>+_Your interceptor fires your weapon more frequently;>+_+2 interceptor explosive rounds
+Elegant_Construction,mod,2,construct,4,6,1,,,Self_Destruction;Shielded_Constructs;Overseer,>+_+25% construct maximum hull;>+_+10% construct assembly speed;>+_+0.5% total construct assembly speed per your level
+Self_Destruction,mod,2,construct,4,6,2,,Elegant_Construction,Overseer;Burnout_Reactors,>+_When your constructs are destroyed they release a shockwave that deals blast damage;>+_The blast damage and blast radius of the shockwave is proportional to the maximum hull of the destroyed construct
+Shielded_Constructs,mod,2,construct,4,6,3,Rapid_Reconstruction,Elegant_Construction,Overseer,>-_Instead of protecting you` your shield protects standard and advanced constructs deployed by you;>+_+50% shield damage resistance for constructs;>+_+10% hull damage resistance;>+_+10 base hull and +10% maximum hull;>=_For every construct your shield protects` shield effect power and shield effect radius are slightly decreased
+Overseer,mod,2,construct,4,6,4,,Elegant_Construction;Self_Destruction;Shielded_Constructs,Mortar,>+_Your basic and standard non-weapon construct limits are doubled;>+_+1 advanced construct limit;>+_+x% construct assembly speed;>=_-x% total thrust;>=_x is equal to 2 times your combined standard and advanced construct limits;>-_You can no longer fire your weapon. Other mods may still allow your constructs to fire your weapon
+Priority_Zero,mod,2,construct,4,13,1,,,Overclock;Tactical_Link;Support_Specialist,>+_Killing enemies progresses your assembly time for advanced constructs;>=_Priority Zero works at full effect when none of your advanced constructs are assembled` and has proportionally less effect for each assembled advanced construct
+Overclock,mod,2,construct,4,13,2,,Priority_Zero,Support_Specialist,>+_+50% total rate of fire and rotation speed for nearby advanced non-weapon constructs;>+_Overclock quickly ramps up over time to full effect
+Tactical_Link,mod,2,construct,4,13,3,,Priority_Zero,Support_Specialist,>+_While you are near an advanced construct` you and that construct gain 8% hull damage resistance
+Support_Specialist,mod,2,construct,4,13,4,,Priority_Zero;Overclock;Tactical_Link,,>+_+20% construct assembly speed;>+_+25% construct rate of fire;>-_-x% total maximum hull and shields;>=_x is equal to 2 times your combined standard and advanced construct limits
+Tempest_Break,super,3,regular,1,1,0,,Deadly_Wake;Flash_Shielding,,>+_When your shield breaks` it discharges powerful bolts of energy that burn nearby targets;>+_While your shield is down` its cooldown cannot be interrupted;>+_30% faster shield cooldown;>+_+30% shield effect power;>+_+10% thrust;>=_-25% maximum shields;>-_Your shield only begins cooldown when it breaks
+Saturation_Fire,super,3,regular,1,1,1,,Calibrate;Siege_Weaponry,,>+_Instead of calibrating over time` your weapon calibrates as Siege Weaponry ramps up;>+_While your weapon is fired consecutively` your weapon projectiles that hit deal +0.4% total damage per hit` up to 50% against the current target. This bonus resets when you stop firing;>=_-10% total thrust and +25% self-damage taken from Siege Weaponry
+Mortar,super,3,regular,1,1,2,,Overseer;Mines,,>+_Your mines are deployed at high velocity` in your firing direction(s)` when you fire or deploy a mine;>=_Your mines detonate at low velocity instead of detonating within a trigger radius;>=_-15% mine effect;>-_If you fire with no mines assembled` a mine is deployed and 20% + 5 of your current hull and shields are removed. This removal cannot be mitigated` but also can not reduce hull or shields below 1
+Celestial_Surge,super,3,regular,1,1,3,,Celestial_Lance;Stabilization,,>+_While using Celestial Lance` Stabilization slows you abruptly and launches a Celestial Surge forward` the damage of which is proportional to your Celestial Lance size;>+_Celestial Surge ignites for 20% of the burn damage it deals. This ignite does not stack with itself. Igniting the target again for greater damage will reset the ignite duration and apply the stronger ignite;>=_You take +35% self-damage from Celestial Lance
+Rancor,super,3,regular,1,1,4,,Charged_Shot;Absorption,,>+_While you are charging your weapon` damage dealt to you or your shield increases the charge (excluding charge damage);>+_+5% maximum hull and +5% weapon damage;>+_+1 plating;>=_-10% thrust;>=_-15% thrust while charging;>=_The charge bonus from Rancor falls off over time
+Charged_Mines,super,3,regular,1,1,4,,Charged_Shot;Loaded_Mines,,>+_Your mines charge your weapon at 100% of your charge rate;>=_Charged Shot now only applies to your mines;>=_Your mines no longer detonate when an enemy is within their trigger radius` but do detonate on impact;>=_-1 mine construct limit;>=_Your mines constantly take 2 damage /s
+Sanctuary,super,3,regular,1,1,5,,Aegis;Barrier,,>+_While your shield protects you` create a large Sanctuary on the battlefield that slowly follows you. Your shield still protects you from damage` but shield effects originate from the Sanctuary instead of from you;>+_While you are inside the Sanctuary` you gain 10% shield damage resistance` +15% global damage` and recover 6 shields /s;>+_+40% crash knockback resistance;>=_-20% thrust;>=_Your shield effect radius becomes equal to the Sanctuary's radius` but it cannot be increased or decreased by other modifiers. Instead` your modifiers to shield effect radius apply at 40% effectiveness to your shield effect power;>-_While you are outside the Sanctuary` your shield effects are disabled` and your shield cooldown is doubled
+Antimatter_Rounds,super,3,regular,1,1,6,,Payload;Concentrated_Blast,,>+_Projectiles fired by you that hit collide with enemy projectiles that hit. When this happens` impacted projectiles degenerate or destroy each other depending on their relative power and size;>+_+20 base damage for weapons that hit. This bonus is halved for weapons not fired by you;>+_+10% total weapon projectile size and projectile velocity;>-_You take heavy hull self-damage when you fire. This damage is slightly increased for each additional weapon projectile you fire
+Dying_Star,super,3,regular,1,1,7,,Candescence;Core_Shielding,,>+_Ignite everything in a huge radius;>+_This ignite damage is increased proportionally to your proximity to targets and your missing hull and shields;>+_+20% burn damage;>+_+30% ignite damage;>-_You constantly take 12 self-damage /s
+Warp_Strike,super,3,regular,1,1,8,,Snipe;Blink,,>+_Your weapon projectiles can screen wrap once;>=_-50% total weapon targeting;>=_-12% weapon rate of fire;>-_When you screen wrap` 10% + 5 of your current hull and shields are removed. This removal cannot be mitigated` but also can not reduce hull or shields below 1
+Burnout_Reactors,super,3,regular,1,1,9,,Self_Destruction;Candescence,,>+_+30% assembly speed for non-shield constructs;>+_+30% construct rate of fire` movement` rotation` and orbit speed;>+_Self-Destruction deals burn damage;>+_Construct rate of fire increases as their hull decreases` up to +50% total;>-_Constructs take 8 hull damage /s
+Barrage,super,3,regular,1,1,10,,Focus_Fire;Burst_Fire,,>+_+25% weapon projectiles` +1 weapon projectile;>+_+10 base damage for weapons that hit;>+_Your weapon rapidly fires a barrage instead of burst fire or spread` one projectile at a time;>=_Your weapon projectiles have lateral divergence which is affected by spread modifiers;>=_Barrage modifies each projectile to have between -40% and +10% attributes;>=_For triggered effects` barrage counts as firing once;>-_While you're firing` 15% slower total shield cooldown and -15% total recovery
+Void_Slice,super,3,regular,1,1,11,,Blink;Strafe,,>+_When you would Strafe or Blink` you trigger Void Slice` teleporting to your destination while cutting through targets in your path;>+_Void Slice deals 1200 blast damage to targets` plus 7% of the target's remaining hull;>+_Void Slice works laterally` forward` and backward` and functionally replaces both Strafe and Blink;>+_Void Slice has a greater forward travel distance than Blink;>+_Void Slice can store up to 2 charges` and gains a charge every 2.5 seconds
+Leaf_on_the_wind,super,3,regular,1,1,12,,Streamline;Warpath,,>+_The longer you avoid enemy and celestial hazard damage` the more Leaf on the Wind benefits you` up to +50% global damage after 60 seconds;>+_-10% size
+Singular_Strike,super,3,regular,1,1,13,,Payload;Juggernaut,,>+_Your weapon behaves as though your weapon projectile count is 1. Your weapon projectile count beyond 1 is fused into your single projectile` strengthening it;>+_+15% total weapon damage` total projectile size` and total weapon blast radius;>+_Each weapon projectile fused adds an additional +50% of its damage to your projectile;>+_Each weapon projectile fused further increases the size and blast radius of your projectile` with diminishing returns;>=_-15% weapon rate of fire
+Deflagration,super,3,regular,1,1,14,,Rupture;Purge,,>+_Destroying an ignited enemy will consume any ignites and trigger Deflagration` dealing blast damage to nearby targets;>=_Deflagration deals damage equal to the combined ignite damage the target would have taken;>=_Deflagration's duration depends on the damage dealt` with diminishing returns
+Charged_Shields,super,3,regular,1,1,15,,Charged_Shot;Focused_Shields,,>+_While charging your weapon` 20% of your charge value applies to your shield effect radius and shield effect power` up to a maximum of +80%;>+_The charge value applied to your shield effect radius and shield effect power will begin decaying 0.75 seconds after you fire;>=_-15% thrust while charging
+Infuse,super,3,regular,1,1,16,,Magnitude;Discharge,,>=_Discharge now deals 8% of your current shields as self-damage to you;>+_When you fire your weapon it gains added damage equal to 400% of the self-damage dealt by Discharge divided between projectiles fired;>=_Discharge's bolts of energy originate from your weapon instead of your shield` when it hits targets;>=_Discharge's bolts of energy may trigger up to 12 times per second
+Strafing_Strikes,super,3,regular,1,1,17,,Warpath;Strafe,,>+_While you are strafing` you fire your weapon with +140% rate of fire for charged weapons and +200% rate of fire for automatic weapons;>+_+1 weapon projectile;>+_For non-construct weapons` your weapon fires from two broadside cannons` and your projectiles are divided between them;>-_You can no longer manually fire your weapon
+Apotheosis,super,3,regular,1,1,18,,Kinetic_Boost;Strafe,,>+_You no longer collide with enemies` targets` and most celestial hazards;>=_-20% maximum hull;>=_-20% maximum shields
+Hidden_Power,super,3,weird,2,2,19,,,,>+_+40% global damage;>+_+5% maximum hull` maximum shields` shield effect radius` shield effect power` and thrust;>+_10% faster shield cooldown and regeneration;>=_Banishes all non-Wild weapon and construct mods from the upgrade pool and returns an upgrade point if you've purchased weapon gear;>-_Your weapon has no effect` and you can only create shield gear constructs
+Vital_Bond,super,3,weird,2,2,22,,,,>+_Your constructs benefit from 70% of your regeneration
+Apex_Machinery,super,3,weird,2,2,23,,,,>+_+30% construct maximum hull;>+_+30% construct rate of fire;>+_+30% mine damage and mine effect;>+_+20% shield effect power;>-_75% longer construct assembly time
+Last_Stand,super,3,weird,2,2,24,,,,>+_When you are destroyed` a massive blast levels your enemies;>+_You are reborn once with -60% total maximum hull and shields;>+_+100% total experience earned from orbs` once reborn;>+_Increases the distance of orb and power-up attraction
+Mastery,super,3,weird,2,2,25,,,,>+_+5% improved weapon damage` projectile velocity` projectile size` spread` blast radius` and rate of fire
+Ataraxia,super,3,weird,2,2,26,,,,>+_+5% global damage and +1% total maximum hull` maximum shields` and thrust per unspent upgrade point;>+_While you have 5 or more unspent upgrade points` +30% body gear powers;>+_While you have 10 or more unspent upgrade points` +15% total recovery and faster shield cooldown;>+_While you have 20 or more unspent upgrade points` you continually have Hyperboost
+Polar_Inversion,wild,4,common,1,1,1,,,,>+_+15% blast radius;>=_Reverses knockback and pull directions for you and your constructs
+Propulsive_Munitions,wild,4,common,1,1,2,,,,>+_+180 degrees to your weapon firing angle;>+_+15% total weapon damage;>+_+7% total weapon projectile size;>=_Adds weapon recoil;>=_Cannot affect weaponry deployed by mine constructs
+Mine_Specialist,wild,4,common,1,1,3,Mine_Specialist;Drone_Specialist;Turret_Specialist;Ally_Specialist,,,>+_+1 mine construct limit;>+_+15% mine damage` mine effect` and total mine assembly speed;>=_-40% total assembly speed for other constructs;>=_There are four variants of the Construct Specialist mod` but you may only take one of them
+Drone_Specialist,wild,4,common,1,1,4,Mine_Specialist;Drone_Specialist;Turret_Specialist;Ally_Specialist,,,>+_+2 drone construct limit;>+_+15% drone damage;>+_+20% total drone assembly speed;>=_-40% total assembly speed for other constructs;>=_There are four variants of the Construct Specialist mod` but you may only take one of them
+Turret_Specialist,wild,4,common,1,1,5,Mine_Specialist;Drone_Specialist;Turret_Specialist;Ally_Specialist,,,>+_+50% turret rotation speed;>+_-30% turret hull degeneration;>+_+20% total turret assembly speed;>=_-40% total assembly speed for other constructs;>=_There are four variants of the Construct Specialist mod` but you may only take one of them
+Ally_Specialist,wild,4,common,1,1,6,Mine_Specialist;Drone_Specialist;Turret_Specialist;Ally_Specialist,,,>+_+20% ally maximum hull;>+_Improves your ally's passive enemy attack avoidance;>+_+2 ally explosive rounds;>+_+20% total ally assembly speed;>=_-40% total assembly speed for other constructs;>=_There are four variants of the Construct Specialist mod` but you may only take one of them
+Slipstream,wild,4,common,1,2,7,,,,>+_+7% thrust and rotation speed;>=_-7% friction;>=_Recursive: This mod may be taken multiple times
+Galvanic_Outburst,wild,4,common,1,2,8,,,,>+_When your shield takes a hit` it discharges bolts of energy that burn nearby targets;>+_+5% shield effect power;>=_Galvanic Outburst cannot be triggered by self-damage;>=_Recursive: This mod may be taken multiple times
+Rampage,wild,4,common,1,2,9,,,,>+_+7% global damage;>+_+2% maximum hull and shields;>=_You gain constant added thrust power;>=_Increases the distance of orb and power-up attraction;>=_Recursive: This mod may be taken multiple times
+Hypermetabolism,wild,4,common,1,2,10,,,,>+_+60% regeneration;>=_15% of your maximum hull and shields are reserved and can't be recovered;>=_Recursive: This mod may be taken multiple times
+Double_Tap,wild,4,common,1,2,11,,,,>+_+7% weapon rate of fire;>+_+1 burst fire;>=_Recursive: This mod may be taken multiple times
+Heavy_Caliber,wild,4,common,1,2,12,,,,>+_+7% weapon damage and projectile size;>=_-7% total weapon projectile velocity;>=_-2% weapon rate of fire;>=_Adds weapon recoil;>=_Recursive: This mod may be taken multiple times
+Energized_Shields,wild,4,common,1,2,13,,,,>+_Your shield effect power is increased by your current speed;>+_5% faster shield cooldown;>=_-5% weapon rate of fire;>=_-5% construct assembly speed;>=_Recursive: This mod may be taken multiple times
+Solar_Heart,wild,4,common,1,2,14,,,,>+_+2 base damage for weapons that hit for every Wild Mod you own;>+_+2% burn damage for every Wild Mod you own;>-_You constantly take self-damage equal to 0.4 /s for every Wild Mod you own;>=_Recursive: This mod may be taken multiple times
+Scorching_Wake,wild,4,common,1,2,15,,,,>+_Your thrusters launch fireballs that deal 180 burn damage /s;>=_Recursive: This mod may be taken multiple times
+Masochism,wild,4,common,1,2,16,,,,>+_+8% self-damage resistance;>+_Targets take more global damage the more damaged you are` up to +15%;>+_This bonus averages damage proportions of both your hull and shields;>-_+3% damage taken from enemies;>=_Recursive: This mod may be taken multiple times
+Defiance,wild,4,common,1,2,17,,,,>+_+0.5 plating;>+_+4% weapon recoil resistance;>+_+4% self-damage resistance;>+_+4% resistance to mobility-reducing effects from your weaponry;>=_Recursive: This mod may be taken multiple times
+Outrage_Module,wild,4,rare,2,1,1,,,,>+_When you take a hull hit equal to or exceeding 15% of your maximum hull` you automatically fire an empowered attack;>+_Outrage Module ignores your weapon cooldown;>=_Outrage Module has a very short cooldown
+Phantom_Strike,wild,4,rare,2,1,2,,,,>+_If a target is still alive after you deal crash damage to it` you teleport to the opposite side of it` aim` and fire an empowered attack. Phantom strike ignores your weapon cooldown;>+_+25% crash damage to targets;>+_+25% hull crash damage resistance
+Discord,wild,4,rare,2,1,3,,,,>+_Orbs of Discord orbit you erratically and lash out at nearby enemies` dealing blast damage on hit;>+_You control 2 Orbs of Discord` plus 1 more for every 2 Wild Mods you own
+Transmogrification,wild,4,rare,2,1,4,,,,>+_Your next three upgrades contain only recursive Wild Mods that cannot be rerolled;>+_+1 level;>-_-1 reroll
+Death_Blossom,wild,4,rare,2,1,5,,,,>+_If your shield breaks while it protects you` trigger Death Blossom;>+_Death Blossom triggers your weapon to fire` ignoring your weapon cooldown` and rapidly fires any projectiles in a 360-degree radial spread` one at a time
+Revelation,wild,4,rare,2,1,6,,,,>+_The next recursive Wild Mod you choose is gained an additional two times
+Winnow,wild,4,rare,2,1,7,,,,>+_Banish all mods currently offered to you;>+_+7 rerolls;>+_-7% size
+Obsession,wild,4,rare,2,1,8,,,,>+_Recursive mods are gained an additional time;>-_You have -3% total maximum hull and maximum shields for each additional Wild Mod gained by Obsession
+Bravado,wild,4,rare,2,1,9,,,,>+_Your body gear base stats are improved by 10%;>+_Your body gear powers are improved by 15%;>-_Enemies encountered are always either Elites or Champions if possible
+Chaotic_Ambition,wild,4,rare,2,2,10,,,,>+_+1 maximum Wild Mods offered when upgrading;>+_+1 reroll;>=_Recursive: This mod may be taken multiple times
+Evolutionary_Niche,wild,4,rare,2,2,11,,,,>+_Your body gear powers are improved by 10%;>-_Adds "THE VOID" mod to the random wild mod pools` which cannot be removed;>=_Recursive: This mod may be taken multiple times
+Spontaneous_Generation,wild,4,rare,2,2,12,,,,>+_When an enemy is destroyed` there is a chance you spawn one or more Swarm Constructs from its wreck;>+_The greater the maximum hull of the enemy destroyed` the greater chance one or multiple Swarm Constructs are created;>=_Swarm Constructs take 0.75 hull damage /s;>=_Recursive: This mod may be taken multiple times
+Explosive_Growth,wild,4,ultra-rare,3,1,1,,,,>=_The next recursive Wild Mod you choose is gained an additional three times and then banished.
+Quantum_Decoherence,wild,4,ultra-rare,3,1,2,,,,>+_+5 levels;>-_You lose all rerolls and can never gain more
+Maelstrom,wild,4,ultra-rare,3,1,3,,,,>+_While your shield protects you` you are wreathed in a maelstrom that pushes targets and enemy projectiles around you;>+_Damage dealt to you or your shield adds to the effect and radius of the maelstrom;>=_The effect and radius of the maelstrom falls off over time
+Grandeur,wild,4,ultra-rare,3,2,4,,,,>+_+2 levels;>=_+8% size` crash damage` knockback to targets` and crash knockback resistance;>=_-8% thrust;>=_-4% rotation speed;>=_Wild mods that grant levels will not appear in the random mod pool for your next 2 upgrades;>=_Recursive: This mod may be taken multiple times
+Twin_Strike,wild,4,ultra-rare,3,2,5,,,,>+_+1 weapon projectile;>+_-10% total weapon spread;>=_-7% recovery;>=_7% slower shield cooldown;>=_Recursive: This mod may be taken multiple times
+Far_Sight,wild,4,ultra-rare,3,2,6,,,,>+_+7% battlefield size;>-_+2% damage taken from enemies;>=_Recursive: This mod may be taken multiple times
+Ricochet,wild,4,ultra-rare,3,2,7,,,,>+_When your weapon projectile would be destroyed on impact` it instead rebounds an additional time toward a nearby target;>=_-15% weapon projectiles;>=_Recursive: This mod may be taken multiple times
+Challenger,wild,4,ultra-rare,3,2,8,,,,>-_Summons a challenger` a champion or boss enemy bearing increased power and orb drops;>-_Each subsequent challenger is stronger and grants more orbs than the last;>+_If the challenger is destroyed` it will drop a random power-up;>+_If the challenger is destroyed` you will gain +1 level;>=_Recursive: This mod may be taken multiple times

@@ -6,7 +6,7 @@ import pygame
 class Upgrade():
 
     def __init__(self, name="special\\The_Void", size_mult=1/3,
-                 center_pos=(0,0), is_active=False):
+                 center_pos=(0,0), is_active=False, text=""):
         self.name = name
         self.size = (270 * size_mult, 315 * size_mult)
         self.orig_pos = (center_pos[0] - self.size[0] / 2,
@@ -62,12 +62,13 @@ class AllUpgrades():
         with open('mods.csv') as file:
             csv_reader = csv.reader(file)
             next(csv_reader, None) # skip header
-            for (name, category, category_num, subcategory, subcategory_num,
-            group_num, num_in_group, exclusive, parent, child) in csv_reader:
+            for (name, category, category_num, subcategory,
+                 subcategory_num, group_num, num_in_group,
+                 exclusive, parent, child, text) in csv_reader:
                 x,y = self._get_position(category, int(subcategory_num),
                                          int(group_num), int(num_in_group))
                 is_active = category == "gear" and int(num_in_group) == 0
-                upgrade_object = Upgrade(name, 1/5, (x, y), is_active)
+                upgrade_object = Upgrade(name, 1/5, (x, y), is_active, text)
                 rect = upgrade_object.return_rect()
                 mutually_exclusive = list_from_csv_item(exclusive)
                 parents = list_from_csv_item(parent)
