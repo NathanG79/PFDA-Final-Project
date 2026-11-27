@@ -3,6 +3,7 @@ import pygame
 
 
 
+
 class Upgrade():
 
     def __init__(self, name="special\\The_Void", size_mult=1/3,
@@ -32,7 +33,6 @@ class Upgrade():
             pygame.draw.rect(surface, pygame.Color(255,255,255),
                              pygame.Rect(self.pos[0] + 50,
                                          self.pos[1] - 50,50,50))
-
 
     def scroll(self, scroll_pos):
         self.pos = (self.orig_pos[0],
