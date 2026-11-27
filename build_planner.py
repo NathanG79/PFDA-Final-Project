@@ -58,7 +58,10 @@ class Upgrade():
 class AllUpgrades():
 
     def __init__(self):
-        self.mods = []        
+        self.hover_id = None
+        self.hover_time = 0
+        self.popup_threshold = 1000
+        self.mods = []
         with open('mods.csv') as file:
             csv_reader = csv.reader(file)
             next(csv_reader, None) # skip header
@@ -110,6 +113,16 @@ class AllUpgrades():
         if collision_id != None:
             self.mods[collision_id][1].toggle()
             self._disable_exclusives(collision_id)
+
+    def hover(self, dt):
+        new_id = self._get_mouse_collide()
+        if new_id == self.hover_id:
+            self.hover_time += dt
+        else:
+            self.hover_time = 0
+        self.hover_id = new_id
+        if self.hover_time > self.popup_threshold:
+            print("display popup for id", self.hover_id)
 
     def _find_index(self, target):
         # This wouldn't be necessary if I used a dictionary instead.
@@ -191,6 +204,8 @@ def main():
 
         if pygame.mouse.get_just_pressed()[0]:
             allUpgrades.click()
+
+        allUpgrades.hover(dt)
 
         # Render & Display
         screen.fill(bg_color)
