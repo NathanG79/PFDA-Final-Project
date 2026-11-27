@@ -106,18 +106,10 @@ class AllUpgrades():
             mod[2] = mod[1].return_rect()
 
     def click(self):
-        for mod in self.mods:
-            rect = mod[2]
-            mouse_pos = pygame.mouse.get_pos()
-            was_clicked_on = rect.collidepoint(mouse_pos)
-            if was_clicked_on:
-                mod[1].toggle()
-                if mod[3] != ['']:
-                    for exclusive in mod[3]:
-                        if exclusive != mod[0]:
-                            index = self._find_index(exclusive)
-                            self.mods[index][1].set_activity(False)
-                return
+        collision_id = self._get_mouse_collide()
+        if collision_id != None:
+            self.mods[collision_id][1].toggle()
+            self._disable_exclusives(collision_id)
 
     def _find_index(self, target):
         # This wouldn't be necessary if I used a dictionary instead.
@@ -128,6 +120,23 @@ class AllUpgrades():
         for index, mod in enumerate(self.mods):
             if mod[0] == target:
                 return index
+    
+    def _get_mouse_collide(self):
+        for id in range(len(self.mods)):
+            rect = self.mods[id][2]
+            mouse_pos = pygame.mouse.get_pos()
+            does_collide = rect.collidepoint(mouse_pos)
+            if does_collide:
+                return id
+        return None
+    
+    def _disable_exclusives(self, id):
+        has_mutual_exclusives = self.mods[id][3] != ['']
+        if has_mutual_exclusives:
+            exclusives_list = self.mods[id][3]
+            for exclusive in exclusives_list:
+                exclusive_id = self._find_index(exclusive)
+                self.mods[exclusive_id][1].set_activity(False)
 
 
 
