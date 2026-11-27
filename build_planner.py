@@ -13,7 +13,12 @@ class Upgrade():
         self.orig_pos = (center_pos[0] - self.size[0] / 2,
                          center_pos[1] - self.size[1] / 2)
         self.pos = self.orig_pos
-        self.image, self.highlight_image = self._init_image()
+        self.popup_offset = (50, -50)
+        self.popup_pos = (self.pos[0] + self.popup_offset[0],
+                          self.pos[1] + self.popup_offset[1])
+        self.image = self._init_image()
+        self.highlight_image = self._init_highlight_image()
+        self.popup = self._init_popup_surface()
         self.is_active = is_active
         self.off_alpha = 50
         self.update_alpha()
@@ -21,22 +26,38 @@ class Upgrade():
     def _init_image(self):
         image = pygame.image.load(f"icons\\{self.name}.webp")
         image = pygame.transform.scale(image, self.size)
+        return image
+
+    def _init_highlight_image(self):
         highlight_image = pygame.image.load(f"icons\\Special\\Highlight.png")
         highlight_image = pygame.transform.scale(highlight_image, self.size)
-        return image, highlight_image
+        return highlight_image
+
+    def _init_popup_surface(self):
+        popup = pygame.Surface((150, 100))
+        text_lines = ["line 1",
+                      "line 2",
+                      "blah blah blah blah blah",
+                      "fsdfgsdghsdf gsdfg"
+                      ]
+        font = pygame.font.SysFont("freesansbold", 15)
+        for id, text in enumerate(text_lines):
+            text_surface = font.render(text, True, (255, 255, 255))
+            popup.blit(text_surface, (0,id * 15))
+        return popup
 
     def draw(self, surface, display_popup):
         surface.blit(self.image, self.pos)
         if self.is_active:
             surface.blit(self.highlight_image, self.pos)
         if display_popup:
-            pygame.draw.rect(surface, pygame.Color(255,255,255),
-                             pygame.Rect(self.pos[0] + 50,
-                                         self.pos[1] - 50,50,50))
+            surface.blit(self.popup, self.popup_pos)
 
     def scroll(self, scroll_pos):
         self.pos = (self.orig_pos[0],
                     self.orig_pos[1] + scroll_pos)
+        self.popup_pos = (self.pos[0] + self.popup_offset[0],
+                          self.pos[1] + self.popup_offset[1])
 
     def toggle(self):
         self.is_active = not self.is_active
