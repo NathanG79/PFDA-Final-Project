@@ -85,12 +85,13 @@ class Upgrade():
         #self.popup_size = (width, height)
         return (width, height)
 
-    def draw(self, surface, display_popup):
+    def draw_icon(self, surface):
         surface.blit(self.image, self.pos)
         if self.is_active:
             surface.blit(self.highlight_image, self.pos)
-        if display_popup:
-            surface.blit(self.popup, self.popup_pos)
+
+    def draw_popup(self, surface):
+        surface.blit(self.popup, self.popup_pos)
 
     def scroll(self, scroll_pos):
         self.pos = (self.orig_pos[0],
@@ -166,7 +167,10 @@ class AllUpgrades():
 
     def draw(self, surface):
         for id, mod in enumerate(self.mods):
-            mod[1].draw(surface, self._is_popup_active(id))
+            mod[1].draw_icon(surface)
+        if self.hover_time > self.popup_threshold:
+            if self.hover_id != None:
+                self.mods[self.hover_id][1].draw_popup(surface)
 
     def scroll(self, scroll_pos):
         for mod in self.mods:
