@@ -16,7 +16,7 @@ class Upgrade():
         self.popup_offset = (50, -50)
         self.popup_pos = (self.pos[0] + self.popup_offset[0],
                           self.pos[1] + self.popup_offset[1])
-        self.font = pygame.font.SysFont("freesansbold", 15)
+        self.font = pygame.font.SysFont("segoe-ui-symbol", 15)
         self._init_text(text)
         self.image = self._init_image()
         self.highlight_image = self._init_highlight_image()
@@ -33,18 +33,23 @@ class Upgrade():
         max = 50
         for line in full_text:
             if line == "":
-                final_text.append(((0,0,0), line))
+                final_text.append((False, (0,0,0), line))
             else:
-                new_line = line[0] + line[2:]
+                if line[0] == ">":
+                    has_dot = True
+                else:
+                    has_dot = False
+                new_line = line[2:]
                 color = self._get_color(line[1])
                 while len(new_line) > max:
                     split_id = new_line.find(" ", max)
                     if split_id != -1:
-                        final_text.append((color, new_line[0:split_id]))
+                        final_text.append((has_dot, color, new_line[0:split_id]))
                         new_line = " " + new_line[split_id:]
                     else:
                         break
-                final_text.append((color, new_line))
+                    has_dot = False
+                final_text.append((has_dot, color, new_line))
         self.text = final_text
 
     def _get_color(self, marker):
@@ -70,15 +75,18 @@ class Upgrade():
 
     def _init_popup_surface(self):
         popup = pygame.Surface(self._get_popup_size())
+        dot = self.font.render("◈", True, (255,255,255))
         for id, text in enumerate(self.text):
-            text_surface = self.font.render(text[1], True, text[0])
-            popup.blit(text_surface, (0, id * 15))
+            if text[0]:
+                popup.blit(dot, (0, id * 15))
+            text_surface = self.font.render(text[2], True, text[1])
+            popup.blit(text_surface, (15, id * 15))
         return popup
 
     def _get_popup_size(self):
         width, height = 0, 0
         for line in self.text:
-            x,y = self.font.size(line[1])
+            x,y = self.font.size(line[2])
             height += y
             if x > width:
                 width = x
