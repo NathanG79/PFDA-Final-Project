@@ -32,18 +32,31 @@ class Upgrade():
         final_text = []
         max = 50
         for line in full_text:
-            new_line = line
-            if line != "":
-                style_markers = " " + new_line[1] + " "
+            if line == "":
+                final_text.append(((0,0,0), line))
+            else:
+                new_line = line[0] + line[2:]
+                color = self._get_color(line[1])
                 while len(new_line) > max:
                     split_id = new_line.find(" ", max)
                     if split_id != -1:
-                        final_text.append(new_line[0:split_id])
-                        new_line = style_markers + new_line[split_id:]
+                        final_text.append((color, new_line[0:split_id]))
+                        new_line = " " + new_line[split_id:]
                     else:
                         break
-            final_text.append(new_line)
+                final_text.append((color, new_line))
         self.text = final_text
+
+    def _get_color(self, marker):
+        match marker:
+            case "+":
+                return (109,158,235)
+            case "=":
+                return (255,255,255)
+            case "-":
+                return (224,102,102)
+            case _:
+                return (50,50,50)
 
     def _init_image(self):
         image = pygame.image.load(f"icons\\{self.name}.webp")
@@ -58,14 +71,14 @@ class Upgrade():
     def _init_popup_surface(self):
         popup = pygame.Surface(self._get_popup_size())
         for id, text in enumerate(self.text):
-            text_surface = self.font.render(text, True, (255, 255, 255))
+            text_surface = self.font.render(text[1], True, text[0])
             popup.blit(text_surface, (0, id * 15))
         return popup
 
     def _get_popup_size(self):
         width, height = 0, 0
         for line in self.text:
-            x,y = self.font.size(line)
+            x,y = self.font.size(line[1])
             height += y
             if x > width:
                 width = x
@@ -112,7 +125,7 @@ class AllUpgrades():
     def __init__(self):
         self.hover_id = None
         self.hover_time = 0
-        self.popup_threshold = 1
+        self.popup_threshold = 500
         self.mods = []
         with open('mods.csv') as file:
             csv_reader = csv.reader(file)
