@@ -16,15 +16,34 @@ class Upgrade():
         self.popup_offset = (50, -50)
         self.popup_pos = (self.pos[0] + self.popup_offset[0],
                           self.pos[1] + self.popup_offset[1])
-        self.text = list_from_csv_item(text.replace("`",","))
-        # I had replaced all , in mod descriptions with ` to avoid
-        # issues with the csv format. So now have to swap them back.
+        self.font = pygame.font.SysFont("freesansbold", 15)
+        self._init_text(text)
         self.image = self._init_image()
         self.highlight_image = self._init_highlight_image()
         self.popup = self._init_popup_surface()
         self.is_active = is_active
         self.off_alpha = 50
         self.update_alpha()
+
+    def _init_text(self, text):
+        full_text = list_from_csv_item(text.replace("`",","))
+        # I had replaced all , in mod descriptions with ` to avoid
+        # issues with the csv format. So now have to swap them back.
+        final_text = []
+        max = 50
+        for line in full_text:
+            new_line = line
+            if line != "":
+                style_markers = " " + new_line[1] + " "
+                while len(new_line) > max:
+                    split_id = new_line.find(" ", max)
+                    if split_id != -1:
+                        final_text.append(new_line[0:split_id])
+                        new_line = style_markers + new_line[split_id:]
+                    else:
+                        break
+            final_text.append(new_line)
+        self.text = final_text
 
     def _init_image(self):
         image = pygame.image.load(f"icons\\{self.name}.webp")
@@ -38,9 +57,8 @@ class Upgrade():
 
     def _init_popup_surface(self):
         popup = pygame.Surface(self._get_popup_size())
-        font = pygame.font.SysFont("freesansbold", 15)
         for id, text in enumerate(self.text):
-            text_surface = font.render(text, True, (255, 255, 255))
+            text_surface = self.font.render(text, True, (255, 255, 255))
             popup.blit(text_surface, (0, id * 15))
         return popup
 
@@ -94,7 +112,7 @@ class AllUpgrades():
     def __init__(self):
         self.hover_id = None
         self.hover_time = 0
-        self.popup_threshold = 500
+        self.popup_threshold = 1
         self.mods = []
         with open('mods.csv') as file:
             csv_reader = csv.reader(file)
