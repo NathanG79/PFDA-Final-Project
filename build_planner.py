@@ -20,10 +20,13 @@ class Upgrade():
         self.font = pygame.font.SysFont("segoe-ui-symbol", 15)
         self._init_text(text)
         self.image = self._init_image()
-        self.highlight_image = self._init_highlight_image()
+        self.highlight_images = self._init_highlight_images()
         self.popup = self._init_popup_surface()
         self.is_active = is_active
         self.hover_id = None
+        self.mutually_exclusives = []
+        self.parents = []
+        self.children = []
         self._update_alpha()
 
     def _init_text(self, text):
@@ -70,10 +73,13 @@ class Upgrade():
         image = pygame.transform.scale(image, self.size)
         return image
 
-    def _init_highlight_image(self):
-        highlight_image = pygame.image.load(f"icons\\Special\\Highlight.png")
-        highlight_image = pygame.transform.scale(highlight_image, self.size)
-        return highlight_image
+    def _init_highlight_images(self):
+        highlight_images = {}
+        for color in ("White", "Red", "Green", "Blue"):
+            new_img = pygame.image.load(f"icons\\Special\\Highlight_{color}.png")
+            new_img = pygame.transform.scale(new_img, self.size)
+            highlight_images[color] = new_img
+        return highlight_images
 
     def _init_popup_surface(self):
         popup = pygame.Surface(self._get_popup_size())
@@ -97,7 +103,9 @@ class Upgrade():
     def draw_icon(self, surface):
         surface.blit(self.image, self.pos)
         if self.is_active:
-            surface.blit(self.highlight_image, self.pos)
+            surface.blit(self.highlight_images["White"], self.pos)
+        if self.hover_id in self.mutually_exclusives:
+            surface.blit(self.highlight_images["Red"], self.pos)
 
     def draw_popup(self, surface):
         surface.blit(self.popup, self.popup_pos)
@@ -121,6 +129,14 @@ class Upgrade():
         self._update_alpha()
 
     def _update_alpha(self):
+        alpha = self._determine_alpha()
+        self.image.set_alpha(alpha)
+        for n in self.highlight_images:
+            self.highlight_images[n].set_alpha(alpha)
+
+    def _determine_alpha(self):
+        # Gonna just let this function get messy for now.
+        # I'll clean it up once all of it exists.
         match self.is_active, self.hover_id:
             case True, None: # on, nothing hovered
                 alpha = 255
@@ -134,14 +150,23 @@ class Upgrade():
                 alpha = 255
             case False, _: # off, other hovered
                 alpha = 25
-        self.image.set_alpha(alpha)
-        self.highlight_image.set_alpha(alpha)
+        if self.hover_id in self.mutually_exclusives:
+            if self.is_active:
+                alpha = 200
+            else:
+                alpha = 100
+        return alpha
 
     def return_rect(self):
         rect = self.image.get_rect()
         rect = pygame.Rect(self.pos[0], self.pos[1],
                            rect[2], rect[3])
         return rect
+
+    def set_relationships(self, exclusives, parents, children):
+        self.mutually_exclusives = exclusives
+        self.parents = parents
+        self.children = children
 
 
 class AllUpgrades():
@@ -175,6 +200,8 @@ class AllUpgrades():
         # Has to be done after the fact, when
         # the ids of all upgrades are known
         self._convert_name_lists_to_id_lists()
+        for mod in self.mods:
+            mod[1].set_relationships(mod[3], mod[4], mod[5])
 
     def _get_position(self, category, subcategory_num,
                       group_num, num_in_group):
