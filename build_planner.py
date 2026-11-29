@@ -172,6 +172,9 @@ class AllUpgrades():
                                   mutually_exclusive, parents,
                                   children])
                 self.id_dict[name] = mod_id
+        # Has to be done after the fact, when
+        # the ids of all upgrades are known
+        self._convert_name_lists_to_id_lists()
 
     def _get_position(self, category, subcategory_num,
                       group_num, num_in_group):
@@ -191,6 +194,15 @@ class AllUpgrades():
             x = 50 + num_in_group * 30
             y = 1200 + subcategory_num * 125 + (num_in_group % 2) * 50
         return x, y
+
+    def _convert_name_lists_to_id_lists(self):
+        for mod_id, mod in enumerate(self.mods):
+            for list_id in range(3,6):
+                int_list = []
+                for name in mod[list_id]:
+                    if name != '':
+                        int_list.append(self.id_dict[name])
+                self.mods[mod_id][list_id] = int_list
 
     def draw(self, surface):
         for id, mod in enumerate(self.mods):
@@ -218,7 +230,7 @@ class AllUpgrades():
             self.hover_time = 0
             for mod in self.mods:
                 mod[1].set_hover_id(new_id)
-        self.hover_id = new_id
+            self.hover_id = new_id
     
     def _get_mouse_collide(self):
         for id in range(len(self.mods)):
@@ -230,12 +242,9 @@ class AllUpgrades():
         return None
     
     def _disable_exclusives(self, id):
-        has_mutual_exclusives = self.mods[id][3] != ['']
-        if has_mutual_exclusives:
-            exclusives_list = self.mods[id][3]
-            for exclusive in exclusives_list:
-                exclusive_id = self.id_dict[exclusive]
-                self.mods[exclusive_id][1].set_activity(False)
+        exclusives_list = self.mods[id][3]
+        for exclusive in exclusives_list:
+            self.mods[exclusive][1].set_activity(False)
 
     def _is_popup_active(self, id):
         if id == self.hover_id:
