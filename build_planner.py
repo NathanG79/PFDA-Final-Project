@@ -28,6 +28,7 @@ class Upgrade():
         self.parents = []
         self.children = []
         self._update_alpha()
+        self.active_highlight = None
 
     def _init_text(self, text):
         full_text = list_from_csv_item(text.replace("`",","))
@@ -102,10 +103,9 @@ class Upgrade():
 
     def draw_icon(self, surface):
         surface.blit(self.image, self.pos)
-        if self.is_active:
-            surface.blit(self.highlight_images["White"], self.pos)
-        if self.hover_id in self.mutually_exclusives:
-            surface.blit(self.highlight_images["Red"], self.pos)
+        if self.active_highlight != None:
+            color = self.active_highlight
+            surface.blit(self.highlight_images[color], self.pos)
 
     def draw_popup(self, surface):
         surface.blit(self.popup, self.popup_pos)
@@ -118,14 +118,17 @@ class Upgrade():
 
     def toggle_activity(self):
         self.is_active = not self.is_active
+        self._set_active_highlight()
         self._update_alpha()
 
     def set_activity(self, new_state):
         self.is_active = new_state
+        self._set_active_highlight()
         self._update_alpha()
 
     def set_hover_id(self, hover_id):
         self.hover_id = hover_id
+        self._set_active_highlight()
         self._update_alpha()
 
     def _update_alpha(self):
@@ -155,7 +158,24 @@ class Upgrade():
                 alpha = 200
             else:
                 alpha = 100
+        if self.hover_id in self.children:
+            alpha = 75
+        if self.hover_id in self.parents:
+            alpha = 75
         return alpha
+
+    def _set_active_highlight(self):
+        colors = ("White", "Red", "Green", "Blue")
+        if self.hover_id in self.mutually_exclusives:
+            self.active_highlight = colors[1]
+        elif self.hover_id in self.parents:
+            self.active_highlight = colors[2]
+        elif self.hover_id in self.children:
+            self.active_highlight = colors[3]
+        elif self.is_active:
+            self.active_highlight = colors[0]
+        else:
+            self.active_highlight = None
 
     def return_rect(self):
         rect = self.image.get_rect()
