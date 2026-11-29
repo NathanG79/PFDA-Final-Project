@@ -91,7 +91,6 @@ class Upgrade():
             height += y
             if x > width:
                 width = x
-        #self.popup_size = (width, height)
         return (width, height)
 
     def draw_icon(self, surface):
@@ -199,8 +198,6 @@ class AllUpgrades():
         else:
             self.hover_time = 0
         self.hover_id = new_id
-        #if self.hover_time > self.popup_threshold:
-        #    print("display popup for id", self.hover_id)
 
     def _find_index(self, target):
         # This wouldn't be necessary if I used a dictionary instead.
