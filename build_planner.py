@@ -6,8 +6,9 @@ import pygame
 
 class Upgrade():
 
-    def __init__(self, name="special\\The_Void", size_mult=1/3,
+    def __init__(self, mod_id=0, name="special\\The_Void", size_mult=1/3,
                  center_pos=(0,0), is_active=False, text=""):
+        self.mod_id = mod_id
         self.name = name
         self.size = (270 * size_mult, 315 * size_mult)
         self.orig_pos = (center_pos[0] - self.size[0] / 2,
@@ -22,12 +23,7 @@ class Upgrade():
         self.highlight_image = self._init_highlight_image()
         self.popup = self._init_popup_surface()
         self.is_active = is_active
-        self.is_hovered = False
-        self.alphas = {
-            "on": 255,
-            "hover": 255,
-            "off": 50
-        }
+        self.hover_id = None
         self._update_alpha()
 
     def _init_text(self, text):
@@ -120,18 +116,26 @@ class Upgrade():
         self.is_active = new_state
         self._update_alpha()
 
-    def set_hover_state(self, is_hovered):
-        self.is_hovered = is_hovered
+    def set_hover_id(self, hover_id):
+        self.hover_id = hover_id
         self._update_alpha()
 
     def _update_alpha(self):
-        if self.is_active:
-            alpha = self.alphas["on"]
-        elif self.is_hovered:
-            alpha = self.alphas["hover"]
-        else:
-            alpha = self.alphas["off"]
+        match self.is_active, self.hover_id:
+            case True, None: # on, nothing hovered
+                alpha = 255
+            case True, self.mod_id: # on, self hovered
+                alpha = 255
+            case True, _: # on, other hovered
+                alpha = 150
+            case False, None: # off, nothing hovered
+                alpha = 50
+            case False, self.mod_id: # off, self hovered
+                alpha = 255
+            case False, _: # off, other hovered
+                alpha = 25
         self.image.set_alpha(alpha)
+        self.highlight_image.set_alpha(alpha)
 
     def return_rect(self):
         rect = self.image.get_rect()
@@ -150,13 +154,15 @@ class AllUpgrades():
         with open('mods.csv') as file:
             csv_reader = csv.reader(file)
             next(csv_reader, None) # skip header
-            for (name, category, category_num, subcategory,
+            for (mod_id, name, category, category_num, subcategory,
                  subcategory_num, group_num, num_in_group,
                  exclusive, parent, child, text) in csv_reader:
+                mod_id = int(mod_id)
                 x,y = self._get_position(category, int(subcategory_num),
                                          int(group_num), int(num_in_group))
                 is_active = category == "gear" and int(num_in_group) == 0
-                upgrade_object = Upgrade(name, 1/5, (x, y), is_active, text)
+                upgrade_object = Upgrade(mod_id, name, 1/5, (x, y),
+                                         is_active, text)
                 rect = upgrade_object.return_rect()
                 mutually_exclusive = list_from_csv_item(exclusive)
                 parents = list_from_csv_item(parent)
@@ -208,10 +214,8 @@ class AllUpgrades():
             self.hover_time += dt
         else:
             self.hover_time = 0
-            if self.hover_id != None:
-                self.mods[self.hover_id][1].set_hover_state(False)
-            if new_id != None:
-                self.mods[new_id][1].set_hover_state(True)
+            for mod in self.mods:
+                mod[1].set_hover_id(new_id)
         self.hover_id = new_id
 
     def _find_index(self, target):
