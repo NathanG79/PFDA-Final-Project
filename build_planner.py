@@ -22,8 +22,13 @@ class Upgrade():
         self.highlight_image = self._init_highlight_image()
         self.popup = self._init_popup_surface()
         self.is_active = is_active
-        self.off_alpha = 50
-        self.update_alpha()
+        self.is_hovered = False
+        self.alphas = {
+            "on": 255,
+            "hover": 255,
+            "off": 50
+        }
+        self._update_alpha()
 
     def _init_text(self, text):
         full_text = list_from_csv_item(text.replace("`",","))
@@ -107,19 +112,25 @@ class Upgrade():
         self.popup_pos = (self.pos[0] + self.popup_offset[0],
                           self.pos[1] + self.popup_offset[1])
 
-    def toggle(self):
+    def toggle_activity(self):
         self.is_active = not self.is_active
-        self.update_alpha()
+        self._update_alpha()
 
     def set_activity(self, new_state):
         self.is_active = new_state
-        self.update_alpha()
+        self._update_alpha()
 
-    def update_alpha(self):
+    def set_hover_state(self, is_hovered):
+        self.is_hovered = is_hovered
+        self._update_alpha()
+
+    def _update_alpha(self):
         if self.is_active:
-            alpha = 255
+            alpha = self.alphas["on"]
+        elif self.is_hovered:
+            alpha = self.alphas["hover"]
         else:
-            alpha = self.off_alpha
+            alpha = self.alphas["off"]
         self.image.set_alpha(alpha)
 
     def return_rect(self):
@@ -188,7 +199,7 @@ class AllUpgrades():
     def click(self):
         collision_id = self._get_mouse_collide()
         if collision_id != None:
-            self.mods[collision_id][1].toggle()
+            self.mods[collision_id][1].toggle_activity()
             self._disable_exclusives(collision_id)
 
     def hover(self, dt):
@@ -197,6 +208,10 @@ class AllUpgrades():
             self.hover_time += dt
         else:
             self.hover_time = 0
+            if self.hover_id != None:
+                self.mods[self.hover_id][1].set_hover_state(False)
+            if new_id != None:
+                self.mods[new_id][1].set_hover_state(True)
         self.hover_id = new_id
 
     def _find_index(self, target):
