@@ -151,6 +151,7 @@ class AllUpgrades():
         self.hover_time = 0
         self.popup_threshold = 500
         self.mods = []
+        self.id_dict = {}
         with open('mods.csv') as file:
             csv_reader = csv.reader(file)
             next(csv_reader, None) # skip header
@@ -170,6 +171,7 @@ class AllUpgrades():
                 self.mods.append([name, upgrade_object, rect,
                                   mutually_exclusive, parents,
                                   children])
+                self.id_dict[name] = mod_id
 
     def _get_position(self, category, subcategory_num,
                       group_num, num_in_group):
@@ -217,16 +219,6 @@ class AllUpgrades():
             for mod in self.mods:
                 mod[1].set_hover_id(new_id)
         self.hover_id = new_id
-
-    def _find_index(self, target):
-        # This wouldn't be necessary if I used a dictionary instead.
-        # However, to my understanding, iterating through a dictionary
-        # is less efficient than through a list. Since iterating through
-        # the set has to happen more often, I figure a list is overall
-        # better.
-        for index, mod in enumerate(self.mods):
-            if mod[0] == target:
-                return index
     
     def _get_mouse_collide(self):
         for id in range(len(self.mods)):
@@ -242,7 +234,7 @@ class AllUpgrades():
         if has_mutual_exclusives:
             exclusives_list = self.mods[id][3]
             for exclusive in exclusives_list:
-                exclusive_id = self._find_index(exclusive)
+                exclusive_id = self.id_dict[exclusive]
                 self.mods[exclusive_id][1].set_activity(False)
 
     def _is_popup_active(self, id):
