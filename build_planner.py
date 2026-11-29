@@ -45,7 +45,8 @@ class Upgrade():
                     split_id = new_line.find(" ", max)
                     if split_id != -1:
                         final_text.append((has_dot, color, new_line[0:split_id]))
-                        new_line = " " + new_line[split_id:]
+                        new_line = new_line[split_id:]
+                        new_line = new_line.lstrip()
                     else:
                         break
                     has_dot = False
