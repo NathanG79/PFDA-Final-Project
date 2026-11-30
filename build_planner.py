@@ -183,10 +183,10 @@ class Upgrade():
                            rect[2], rect[3])
         return rect
 
-    def set_relationships(self, exclusives, parents, children):
-        self.mutually_exclusives = exclusives
-        self.parents = parents
-        self.children = children
+    def set_relationships(self, relationships):
+        self.mutually_exclusives = relationships[0]
+        self.parents = relationships[1]
+        self.children = relationships[2]
 
 
 class AllUpgrades():
@@ -196,6 +196,7 @@ class AllUpgrades():
         self.hover_time = 0
         self.popup_threshold = 500
         self.mods = []
+        self.relationships = []
         self.id_dict = {}
         with open('mods.csv') as file:
             csv_reader = csv.reader(file)
@@ -213,15 +214,15 @@ class AllUpgrades():
                 mutually_exclusive = list_from_csv_item(exclusive)
                 parents = list_from_csv_item(parent)
                 children = list_from_csv_item(child)
-                self.mods.append([name, upgrade_object, rect,
-                                  mutually_exclusive, parents,
-                                  children])
+                self.mods.append([name, upgrade_object, rect])
+                self.relationships.append([mutually_exclusive,
+                                           parents, children])
                 self.id_dict[name] = mod_id
         # Has to be done after the fact, when
         # the ids of all upgrades are known
         self._convert_name_lists_to_id_lists()
-        for mod in self.mods:
-            mod[1].set_relationships(mod[3], mod[4], mod[5])
+        for n, relationships in enumerate(self.relationships):
+            self.mods[n][1].set_relationships(relationships)
 
     def _get_position(self, category, subcategory_num,
                       group_num, num_in_group):
@@ -243,13 +244,13 @@ class AllUpgrades():
         return x, y
 
     def _convert_name_lists_to_id_lists(self):
-        for mod_id, mod in enumerate(self.mods):
-            for list_id in range(3,6):
+        for mod_id, mod_rels in enumerate(self.relationships):
+            for rel_type_id in range(len(mod_rels)):
                 int_list = []
-                for name in mod[list_id]:
+                for name in mod_rels[rel_type_id]:
                     if name != '':
                         int_list.append(self.id_dict[name])
-                self.mods[mod_id][list_id] = int_list
+                self.relationships[mod_id][rel_type_id] = int_list
 
     def draw(self, surface):
         for id, mod in enumerate(self.mods):
@@ -289,7 +290,7 @@ class AllUpgrades():
         return None
     
     def _disable_exclusives(self, id):
-        exclusives_list = self.mods[id][3]
+        exclusives_list = self.relationships[id][0]
         for exclusive in exclusives_list:
             self.mods[exclusive][1].set_activity(False)
 
