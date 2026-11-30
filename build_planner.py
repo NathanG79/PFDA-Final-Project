@@ -304,26 +304,26 @@ class AllUpgrades():
         return False
 
     def get_code(self):
-        gear_vals = [0,0,0]
+        code = [0,0,0]
         index = 0
 
         while self.categories[index][0] == "gear":
             if self.mods[index][1].is_active:
-                gear_vals[self.categories[index][3] - 1] = index
+                code[self.categories[index][3] - 1] = index
             index += 1
         
-        other_values = []
         power = 0
         while index < len(self.mods):
             if power == 0:
-                other_values.append(0)
+                code.append(0)
             if self.mods[index][1].is_active:
-                other_values[-1] += 2 ** power
+                code[-1] += 2 ** power
             power += 1
             if power == 6:
                 power = 0
             index += 1
-        return gear_vals, other_values
+        code = int_list_to_text(code)
+        return code
 
 
 class TextInputBox():
@@ -385,6 +385,19 @@ def list_from_csv_item(item):
     return item.split(";")
 
 
+def int_list_to_text(list):
+    result = ""
+    characters = ["0","1","2","3","4","5","6","7","8","9","a","b","c",
+                  "d","e","f","g","h","i","j","k","l","m","n","o","p",
+                  "q","r","s","t","u","v","w","x","y","z","A","B","C",
+                  "D","E","F","G","H","I","J","K","L","M","N","O","P",
+                  "Q","R","S","T","U","V","W","X","Y","Z","-","_"]
+    for num in list:
+        result += characters[num]
+    return result
+
+
+
 
 
 def main():
@@ -433,7 +446,8 @@ def main():
             box.click()
             mouse_pos = pygame.mouse.get_pos()
             if rect.collidepoint(mouse_pos):
-                print(allUpgrades.get_code())
+                code = allUpgrades.get_code()
+                print(code)
 
         allUpgrades.hover(dt)
 
