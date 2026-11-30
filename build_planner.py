@@ -300,6 +300,50 @@ class AllUpgrades():
         return False
 
 
+class TextInputBox():
+
+    def __init__(self):
+        self.orig_pos = (700, 125)
+        self.pos = self.orig_pos
+        self.size = (200, 50)
+        self.color = pygame.Color(100,100,100)
+        self.rect = pygame.Rect(self.pos, self.size)
+        self.is_active = False
+        self.text = ""
+        self.font = pygame.font.SysFont("segoe-ui-symbol", 15)
+        self.surface = pygame.Surface(self.size)
+        self._update_surface()
+
+    def _update_surface(self):
+        self.surface.fill(self.color)
+        text_surface = self.font.render(self.text, True, (255,255,255))
+        self.surface.blit(text_surface, (15, 15))
+
+    def draw(self, surface):
+        surface.blit(self.surface, self.pos)
+
+    def scroll(self, scroll_pos):
+        self.pos = (self.orig_pos[0],
+                    self.orig_pos[1] + scroll_pos)
+        self.rect = pygame.Rect(self.pos, self.size)
+
+    def click(self):
+        mouse_pos = pygame.mouse.get_pos()
+        does_collide = self.rect.collidepoint(mouse_pos)
+        if does_collide:
+            self.is_active = True
+        else:
+            self.is_active = False
+
+    def take_key_input(self, key_input):
+        if self.is_active:
+            if key_input.key == pygame.K_BACKSPACE:
+                self.text = self.text[:-1]
+            else:
+                self.text += key_input.unicode
+        self._update_surface()
+
+
 
 
 def limit_value(min, target, max):
@@ -333,6 +377,7 @@ def main():
     min_scroll = -1000
     max_scroll = 0
     allUpgrades = AllUpgrades()
+    box = TextInputBox()
     while running:
         # Event Loop
         for event in pygame.event.get():
@@ -343,21 +388,26 @@ def main():
                     scroll_direction = 1
                 elif event.button == 5:
                     scroll_direction = -1
+            if event.type == pygame.KEYDOWN:
+                box.take_key_input(event)
 
         # Game logic
         if scroll_direction != 0:
             scroll_pos += dt * scroll_direction * 2
             scroll_pos = limit_value(min_scroll, scroll_pos, max_scroll)
             allUpgrades.scroll(scroll_pos)
+            box.scroll(scroll_pos)
 
         if pygame.mouse.get_just_pressed()[0]:
             allUpgrades.click()
+            box.click()
 
         allUpgrades.hover(dt)
 
         # Render & Display
         screen.fill(bg_color)
         allUpgrades.draw(screen)
+        box.draw(screen)
         pygame.display.flip()
         dt = clock.tick(60)
         scroll_direction = 0
