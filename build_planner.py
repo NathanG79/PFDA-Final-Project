@@ -386,16 +386,27 @@ def list_from_csv_item(item):
 
 
 def int_list_to_text(list):
-    result = ""
+    resulting_code = ""
     characters = ["0","1","2","3","4","5","6","7","8","9","a","b","c",
                   "d","e","f","g","h","i","j","k","l","m","n","o","p",
                   "q","r","s","t","u","v","w","x","y","z","A","B","C",
                   "D","E","F","G","H","I","J","K","L","M","N","O","P",
                   "Q","R","S","T","U","V","W","X","Y","Z","-","_"]
     for num in list:
-        result += characters[num]
-    return result
+        resulting_code += characters[num]
+    return resulting_code
 
+
+def text_code_to_int_list(code):
+    resulting_list = []
+    characters = ["0","1","2","3","4","5","6","7","8","9","a","b","c",
+                  "d","e","f","g","h","i","j","k","l","m","n","o","p",
+                  "q","r","s","t","u","v","w","x","y","z","A","B","C",
+                  "D","E","F","G","H","I","J","K","L","M","N","O","P",
+                  "Q","R","S","T","U","V","W","X","Y","Z","-","_"]
+    for char in code:
+        resulting_list.append(characters.index(char))
+    return resulting_list
 
 
 
@@ -448,6 +459,7 @@ def main():
             if rect.collidepoint(mouse_pos):
                 code = allUpgrades.get_code()
                 print(code)
+                print(text_code_to_int_list(code))
 
         allUpgrades.hover(dt)
 
