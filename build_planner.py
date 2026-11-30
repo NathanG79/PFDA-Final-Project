@@ -331,7 +331,7 @@ class TextInputBox():
     def __init__(self):
         self.orig_pos = (700, 125)
         self.pos = self.orig_pos
-        self.size = (200, 50)
+        self.size = (400, 50)
         self.color = pygame.Color(100,100,100)
         self.rect = pygame.Rect(self.pos, self.size)
         self.is_active = False
@@ -367,6 +367,10 @@ class TextInputBox():
                 self.text = self.text[:-1]
             else:
                 self.text += key_input.unicode
+        self._update_surface()
+
+    def set_contents(self, contents):
+        self.text = contents
         self._update_surface()
 
 
@@ -429,7 +433,7 @@ def main():
     allUpgrades = AllUpgrades()
     box = TextInputBox()
 
-    rect = pygame.Rect((925, 125), (50, 50))
+    rect = pygame.Rect((1125, 125), (50, 50))
     green = pygame.Color(30,225,70)
 
     while running:
@@ -458,8 +462,7 @@ def main():
             mouse_pos = pygame.mouse.get_pos()
             if rect.collidepoint(mouse_pos):
                 code = allUpgrades.get_code()
-                print(code)
-                print(text_code_to_int_list(code))
+                box.set_contents(code)
 
         allUpgrades.hover(dt)
 
