@@ -199,6 +199,7 @@ class AllUpgrades():
         self.relationships = []
         self.categories = []
         self.id_dict = {}
+        self.gear_count = 0
         with open('mods.csv') as file:
             csv_reader = csv.reader(file)
             next(csv_reader, None) # skip header
@@ -221,6 +222,8 @@ class AllUpgrades():
                 self.categories.append([category, int(category_num),
                                         subcategory, int(subcategory_num)])
                 self.id_dict[name] = mod_id
+                if category == "gear":
+                    self.gear_count += 1
         # Has to be done after the fact, when
         # the ids of all upgrades are known
         self._convert_name_lists_to_id_lists()
@@ -303,17 +306,28 @@ class AllUpgrades():
                 return True
         return False
 
-    def get_code(self):
-        code = [0,0,0]
-        index = 0
+    def export_code(self):
+        code = self._get_gear_codes()
+        code.extend(self._get_other_codes())
+        code = int_list_to_text(code)
+        return code
 
-        while self.categories[index][0] == "gear":
-            if self.mods[index][1].is_active:
-                code[self.categories[index][3] - 1] = index
-            index += 1
-        
+    def _get_gear_codes(self):
+        code = [
+            self.id_dict["Blaster"], 
+            self.id_dict["Standard_Shield"], 
+            self.id_dict["Standard_Body"]
+            ]
+        for num in range(self.gear_count):
+            if self.mods[num][1].is_active:
+                gear_type = self.categories[num][3] - 1
+                code[gear_type] = num
+        return code
+
+    def _get_other_codes(self):
+        code = []
         power = 0
-        while index < len(self.mods):
+        for index in range(self.gear_count, len(self.mods)):
             if power == 0:
                 code.append(0)
             if self.mods[index][1].is_active:
@@ -321,9 +335,40 @@ class AllUpgrades():
             power += 1
             if power == 6:
                 power = 0
-            index += 1
-        code = int_list_to_text(code)
         return code
+
+    def import_code(self, code):
+        gear_codes = code[:3]
+        other_codes = self._break_list(code[3:])
+        self._import_gear_codes(gear_codes)
+        self._import_other_codes(other_codes)
+
+    def _import_gear_codes(self, gear_codes):
+        for mod_id, mod in enumerate(self.mods[:self.gear_count]):
+            activity = mod_id in gear_codes
+            mod[1].set_activity(activity)
+
+    def _import_other_codes(self, other_codes):
+        for index, num in enumerate(other_codes[:len(self.mods) - self.gear_count]):
+            activity = num == 1
+            self.mods[index + self.gear_count][1].set_activity(activity)
+
+    def _break_list(self, list):
+        # break list of ints ranging 0-63 into list of ints ranging 0-1
+        new_list = []
+        for num in list:
+            section = []
+            while num > 0:
+                section.append(num % 2)
+                num //= 2
+            while len(section) < 6:
+                section.append(0)
+            new_list.extend(section)
+        return(new_list)
+
+    def disable_all(self):
+        for mod in self.mods:
+            mod[1].set_activity(False)
 
 
 class TextInputBox():
@@ -433,8 +478,12 @@ def main():
     allUpgrades = AllUpgrades()
     box = TextInputBox()
 
-    rect = pygame.Rect((1125, 125), (50, 50))
+    rect1 = pygame.Rect((1125, 125), (50, 50))
+    rect2 = pygame.Rect((1125, 200), (50, 50))
+    rect3 = pygame.Rect((1125, 275), (50, 50))
     green = pygame.Color(30,225,70)
+    red = pygame.Color(255,0,0)
+    blue = pygame.Color(0,0,255)
 
     while running:
         # Event Loop
@@ -460,9 +509,14 @@ def main():
             allUpgrades.click()
             box.click()
             mouse_pos = pygame.mouse.get_pos()
-            if rect.collidepoint(mouse_pos):
-                code = allUpgrades.get_code()
+            if rect1.collidepoint(mouse_pos):
+                code = allUpgrades.export_code()
                 box.set_contents(code)
+            if rect3.collidepoint(mouse_pos):
+                allUpgrades.disable_all()
+            if rect2.collidepoint(mouse_pos):
+                in_code = text_code_to_int_list(box.text)
+                allUpgrades.import_code(in_code)
 
         allUpgrades.hover(dt)
 
@@ -470,7 +524,9 @@ def main():
         screen.fill(bg_color)
         allUpgrades.draw(screen)
         box.draw(screen)
-        pygame.draw.rect(screen, green, rect)
+        pygame.draw.rect(screen, green, rect1)
+        pygame.draw.rect(screen, blue, rect2)
+        pygame.draw.rect(screen, red, rect3)
         pygame.display.flip()
         dt = clock.tick(60)
         scroll_direction = 0
