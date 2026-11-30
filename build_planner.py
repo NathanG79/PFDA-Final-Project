@@ -197,6 +197,7 @@ class AllUpgrades():
         self.popup_threshold = 500
         self.mods = []
         self.relationships = []
+        self.categories = []
         self.id_dict = {}
         with open('mods.csv') as file:
             csv_reader = csv.reader(file)
@@ -217,6 +218,8 @@ class AllUpgrades():
                 self.mods.append([name, upgrade_object, rect])
                 self.relationships.append([mutually_exclusive,
                                            parents, children])
+                self.categories.append([category, int(category_num),
+                                        subcategory, int(subcategory_num)])
                 self.id_dict[name] = mod_id
         # Has to be done after the fact, when
         # the ids of all upgrades are known
@@ -300,6 +303,28 @@ class AllUpgrades():
                 return True
         return False
 
+    def get_code(self):
+        gear_vals = [0,0,0]
+        index = 0
+
+        while self.categories[index][0] == "gear":
+            if self.mods[index][1].is_active:
+                gear_vals[self.categories[index][3] - 1] = index
+            index += 1
+        
+        other_values = []
+        power = 0
+        while index < len(self.mods):
+            if power == 0:
+                other_values.append(0)
+            if self.mods[index][1].is_active:
+                other_values[-1] += 2 ** power
+            power += 1
+            if power == 6:
+                power = 0
+            index += 1
+        return gear_vals, other_values
+
 
 class TextInputBox():
 
@@ -379,6 +404,10 @@ def main():
     max_scroll = 0
     allUpgrades = AllUpgrades()
     box = TextInputBox()
+
+    rect = pygame.Rect((925, 125), (50, 50))
+    green = pygame.Color(30,225,70)
+
     while running:
         # Event Loop
         for event in pygame.event.get():
@@ -402,6 +431,9 @@ def main():
         if pygame.mouse.get_just_pressed()[0]:
             allUpgrades.click()
             box.click()
+            mouse_pos = pygame.mouse.get_pos()
+            if rect.collidepoint(mouse_pos):
+                print(allUpgrades.get_code())
 
         allUpgrades.hover(dt)
 
@@ -409,6 +441,7 @@ def main():
         screen.fill(bg_color)
         allUpgrades.draw(screen)
         box.draw(screen)
+        pygame.draw.rect(screen, green, rect)
         pygame.display.flip()
         dt = clock.tick(60)
         scroll_direction = 0
