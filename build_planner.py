@@ -529,7 +529,8 @@ def main():
             box.scroll(scroll_pos)
 
         if copy_paste_status == "copy":
-            have_to_put = "something here to prevent an error"
+            text = box.text
+            pygame.scrap.put_text(text)
         elif copy_paste_status == "paste":
             text = pygame.scrap.get_text()
             box.set_contents(text)
