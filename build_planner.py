@@ -517,10 +517,9 @@ def main():
                     scroll_direction = -1
             if event.type == pygame.KEYDOWN:
                 box.take_key_input(event)
-                
+
                 if are_copy_or_paste_keys_pressed(event.key):
                     copy_paste_status = should_copy_or_paste()
-                    print(copy_paste_status)
 
         # Game logic
         if scroll_direction != 0:
@@ -528,6 +527,12 @@ def main():
             scroll_pos = limit_value(min_scroll, scroll_pos, max_scroll)
             allUpgrades.scroll(scroll_pos)
             box.scroll(scroll_pos)
+
+        if copy_paste_status == "copy":
+            have_to_put = "something here to prevent an error"
+        elif copy_paste_status == "paste":
+            text = pygame.scrap.get_text()
+            box.set_contents(text)
 
         if pygame.mouse.get_just_pressed()[0]:
             allUpgrades.click()
@@ -554,6 +559,7 @@ def main():
         pygame.display.flip()
         dt = clock.tick(60)
         scroll_direction = 0
+        copy_paste_status = ""
 
     pygame.quit()
 
