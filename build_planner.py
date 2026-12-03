@@ -309,7 +309,7 @@ class AllUpgrades():
     def export_code(self):
         code = self._get_gear_codes()
         code.extend(self._get_other_codes())
-        code = int_list_to_text(code)
+        code = int_list_to_text_code(code)
         return code
 
     def _get_gear_codes(self):
@@ -421,20 +421,40 @@ class TextInputBox():
 
 
 
-def limit_value(min, target, max):
-    if target < min:
-        return min
-    elif target > max:
-        return max
-    else:
-        return target
+def limit_value_to_range(min, target, max):
+    try:
+        if target < min:
+            return min
+        elif target > max:
+            return max
+        else:
+            return target
+    except TypeError:
+        if type(min) != type(target):
+            problem = ["min", type(min)]
+        elif type(max) != type(target):
+            problem = ["max", type(max)]
+        print(f"TypeError: limit_value function recieved",
+              f"mismatched types {problem[0]} and target",
+              f"parameters ({problem[1]} vs {type(target)})")
+        return None
 
 
 def list_from_csv_item(item):
     return item.split(";")
 
 
-def int_list_to_text(list):
+def int_list_to_text_code(list):
+    """
+    Converts a list of integers into a string.
+    Both forms contain the state of all upgrades.
+
+    :param list: List of integers representing the state of all upgrades.
+    :type list: list of integers
+
+    :returns: String represeting the state of all upgrades.
+    :rtype: str
+    """
     resulting_code = ""
     characters = ["0","1","2","3","4","5","6","7","8","9","a","b","c",
                   "d","e","f","g","h","i","j","k","l","m","n","o","p",
@@ -442,23 +462,53 @@ def int_list_to_text(list):
                   "D","E","F","G","H","I","J","K","L","M","N","O","P",
                   "Q","R","S","T","U","V","W","X","Y","Z","-","_"]
     for num in list:
-        resulting_code += characters[num]
+        try:
+            resulting_code += characters[num]
+        except IndexError:
+            print("ValueError: int_list_to_text_code function received", 
+                  " list with integer element out of range.")
+        except TypeError:
+            print("TypeError: int_list_to_text_code function received",
+                  " list containing non-integer element.")
     return resulting_code
 
 
 def text_code_to_int_list(code):
+    """
+    Converts a list of integers into a string.
+    Both forms contain the state of all upgrades.
+
+    :param code: String represeting the state of all upgrades.
+    :type code: str
+
+    :returns: List of integers representing the state of all upgrades.
+    :rtype: list of integers
+    """
     resulting_list = []
     characters = ["0","1","2","3","4","5","6","7","8","9","a","b","c",
                   "d","e","f","g","h","i","j","k","l","m","n","o","p",
                   "q","r","s","t","u","v","w","x","y","z","A","B","C",
                   "D","E","F","G","H","I","J","K","L","M","N","O","P",
                   "Q","R","S","T","U","V","W","X","Y","Z","-","_"]
-    for char in code:
-        resulting_list.append(characters.index(char))
+    try:
+        for char in code:
+            resulting_list.append(characters.index(char))
+    except ValueError:
+        print(f"ValueError: received code with invalid element: {char}")
     return resulting_list
 
 
 def are_copy_or_paste_keys_pressed(key):
+    """
+    Checks if the recieved key is any of the
+    keys required for copying or pasting
+
+    :param key: integer returned from event.key
+    :type key: int
+
+    :returns: True or False
+    :rtype: bool
+    """
     acceptable_keys = [pygame.K_LCTRL, pygame.K_RCTRL, pygame.K_c, pygame.K_v]
     for acceptable_key in acceptable_keys:
         if acceptable_key == key:
@@ -467,6 +517,15 @@ def are_copy_or_paste_keys_pressed(key):
 
 
 def should_copy_or_paste():
+    """
+    Checks if ctrl+c or ctrl+v are being held down.
+    Returns string containing which is held.
+
+    :returns: "copy" if ctrl and c are held,
+              "paste" if ctrl and v are held,
+              otherwise ""
+    :rtype: str
+    """
     result = ""
     keys = pygame.key.get_pressed()
     if keys[pygame.K_LCTRL] or keys[pygame.K_RCTRL]:
@@ -524,7 +583,8 @@ def main():
         # Game logic
         if scroll_direction != 0:
             scroll_pos += dt * scroll_direction * 2
-            scroll_pos = limit_value(min_scroll, scroll_pos, max_scroll)
+            scroll_pos = limit_value_to_range(min_scroll, scroll_pos,
+                                              max_scroll)
             allUpgrades.scroll(scroll_pos)
             box.scroll(scroll_pos)
 
