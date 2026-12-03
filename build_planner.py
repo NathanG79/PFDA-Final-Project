@@ -27,6 +27,11 @@ class Upgrade():
         self.mutually_exclusives = []
         self.parents = []
         self.children = []
+        self.last_alpha = 0
+        self.target_alpha = 255
+        self.current_alpha = 125
+        self.fade_length = 125
+        self.fade_progress = 0
         self._update_alpha()
         self.active_highlight = None
 
@@ -133,9 +138,12 @@ class Upgrade():
 
     def _update_alpha(self):
         alpha = self._determine_alpha()
-        self.image.set_alpha(alpha)
+        self.last_alpha = self.current_alpha
+        self.target_alpha = alpha
+        self.fade_progress = 0
+        self.image.set_alpha(self.current_alpha)
         for n in self.highlight_images:
-            self.highlight_images[n].set_alpha(alpha)
+            self.highlight_images[n].set_alpha(self.current_alpha)
 
     def _determine_alpha(self):
         # Gonna just let this function get messy for now.
@@ -163,6 +171,17 @@ class Upgrade():
         if self.hover_id in self.parents:
             alpha = 75
         return alpha
+
+    def alpha_fade(self, dt):
+        self.fade_progress += dt
+        if self.fade_progress > self.fade_length:
+            self.fade_progress = self.fade_length
+        progress = (self.fade_progress / self.fade_length)
+        self.current_alpha = ((self.target_alpha - self.last_alpha)
+                              * progress + self.last_alpha)
+        self.image.set_alpha(self.current_alpha)
+        for n in self.highlight_images:
+            self.highlight_images[n].set_alpha(self.current_alpha)
 
     def _set_active_highlight(self):
         colors = ("White", "Red", "Green", "Blue")
@@ -285,7 +304,11 @@ class AllUpgrades():
             for mod in self.mods:
                 mod[1].set_hover_id(new_id)
             self.hover_id = new_id
-    
+
+    def update_alphas(self, dt):
+        for mod in self.mods:
+            mod[1].alpha_fade(dt)
+
     def _get_mouse_collide(self):
         for id in range(len(self.mods)):
             rect = self.mods[id][2]
@@ -609,6 +632,7 @@ def main():
                 allUpgrades.import_code(in_code)
 
         allUpgrades.hover(dt)
+        allUpgrades.update_alphas(dt)
 
         # Render & Display
         screen.fill(bg_color)
