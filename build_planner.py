@@ -458,6 +458,25 @@ def text_code_to_int_list(code):
     return resulting_list
 
 
+def are_copy_or_paste_keys_pressed(key):
+    acceptable_keys = [pygame.K_LCTRL, pygame.K_RCTRL, pygame.K_c, pygame.K_v]
+    for acceptable_key in acceptable_keys:
+        if acceptable_key == key:
+            return True
+    return False
+
+
+def should_copy_or_paste():
+    result = ""
+    keys = pygame.key.get_pressed()
+    if keys[pygame.K_LCTRL] or keys[pygame.K_RCTRL]:
+        if keys[pygame.K_c]:
+            result = "copy"
+        elif keys[pygame.K_v]:
+            result = "paste"
+    return result
+
+
 
 
 def main():
@@ -475,6 +494,7 @@ def main():
     scroll_pos = 0
     min_scroll = -1000
     max_scroll = 0
+    copy_paste_status = ""
     allUpgrades = AllUpgrades()
     box = TextInputBox()
 
@@ -497,6 +517,10 @@ def main():
                     scroll_direction = -1
             if event.type == pygame.KEYDOWN:
                 box.take_key_input(event)
+                
+                if are_copy_or_paste_keys_pressed(event.key):
+                    copy_paste_status = should_copy_or_paste()
+                    print(copy_paste_status)
 
         # Game logic
         if scroll_direction != 0:
