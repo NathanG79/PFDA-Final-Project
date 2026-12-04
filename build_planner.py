@@ -1,16 +1,17 @@
 import csv
 import pygame
+from math import tan, pi
 
 
 
 
 class Upgrade():
 
-    def __init__(self, mod_id=0, name="special\\The_Void", size_mult=1/3,
+    def __init__(self, mod_id=0, name="special\\The_Void", size=(54,63),
                  center_pos=(0,0), is_active=False, text=""):
         self.mod_id = mod_id
         self.name = name
-        self.size = (270 * size_mult, 315 * size_mult)
+        self.size = size
         self.orig_pos = (center_pos[0] - self.size[0] / 2,
                          center_pos[1] - self.size[1] / 2)
         self.pos = self.orig_pos
@@ -211,6 +212,9 @@ class Upgrade():
 class AllUpgrades():
 
     def __init__(self):
+        size_mult = 1/5
+        self.size = (270 * size_mult, 315 * size_mult)
+        self._init_hex_collision_requirements()
         self.hover_id = None
         self.hover_time = 0
         self.popup_threshold = 500
@@ -229,7 +233,7 @@ class AllUpgrades():
                 x,y = self._get_position(category, int(subcategory_num),
                                          int(group_num), int(num_in_group))
                 is_active = category == "gear" and int(num_in_group) == 0
-                upgrade_object = Upgrade(mod_id, name, 1/5, (x, y),
+                upgrade_object = Upgrade(mod_id, name, self.size, (x, y),
                                          is_active, text)
                 rect = upgrade_object.return_rect()
                 mutually_exclusive = list_from_csv_item(exclusive)
@@ -248,6 +252,17 @@ class AllUpgrades():
         self._convert_name_lists_to_id_lists()
         for n, relationships in enumerate(self.relationships):
             self.mods[n][1].set_relationships(relationships)
+
+    def _init_hex_collision_requirements(self):
+        # The math here is largely incomprehensible because I worked
+        # everything out on Desmos, then simplified my solution as much
+        # as possible before implementing it here.
+        t = tan(pi / 6)
+        w = self.size[0] / 2 * t
+        h = self.size[1] / 2
+        self.x_mult = (h * t / w) - t
+        self.hex_checks = [h + w, 3 * h - w,
+                           h - w, w - h]
 
     def _get_position(self, category, subcategory_num,
                       group_num, num_in_group):
@@ -278,7 +293,7 @@ class AllUpgrades():
                 self.relationships[mod_id][rel_type_id] = int_list
 
     def draw(self, surface):
-        for id, mod in enumerate(self.mods):
+        for mod in self.mods:
             mod[1].draw_icon(surface)
         if self.hover_time > self.popup_threshold:
             if self.hover_id != None:
@@ -310,13 +325,27 @@ class AllUpgrades():
             mod[1].alpha_fade(dt)
 
     def _get_mouse_collide(self):
-        for id in range(len(self.mods)):
-            rect = self.mods[id][2]
+        for id, mod in enumerate(self.mods):
+            rect = mod[2]
             mouse_pos = pygame.mouse.get_pos()
-            does_collide = rect.collidepoint(mouse_pos)
-            if does_collide:
-                return id
+            does_rect_collide = rect.collidepoint(mouse_pos)
+            if does_rect_collide:
+                if self._does_hexagon_collide(mouse_pos, rect):
+                    return id
         return None
+
+    def _does_hexagon_collide(self, mouse_pos, rect):
+        x = (mouse_pos[0] - rect[0]) * self.x_mult
+        y = mouse_pos[1] - rect[1]
+        if y - x > self.hex_checks[0]:
+            return False
+        if y + x > self.hex_checks[1]:
+            return False
+        if y + x < self.hex_checks[2]:
+            return False
+        if y - x < self.hex_checks[3]:
+            return False
+        return True
     
     def _disable_exclusives(self, id):
         exclusives_list = self.relationships[id][0]
