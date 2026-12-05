@@ -1,7 +1,7 @@
 import csv
 import pygame
+import random
 from math import tan, pi
-
 
 
 
@@ -422,6 +422,15 @@ class AllUpgrades():
         for mod in self.mods:
             mod[1].set_activity(False)
 
+    def randomize(self):
+        percent_activated = 15
+        for mod in self.mods:
+            rng = random.randint(0,100)
+            if rng < percent_activated:
+                mod[1].set_activity(True)
+            else:
+                mod[1].set_activity(False)
+
 
 class TextInputBox():
 
@@ -475,44 +484,50 @@ class Buttons():
 
     def __init__(self):
         self.orig_pos = (1125, 125)
-        self.pos = self.orig_pos
         self.size = (50, 50)
         self.gap = 25
-        self.colors = self._init_colors()
+        self.buttons = ("Export", "Import", "Disable", "Randomize")
+        self.count = len(self.buttons)
+        self.images = self._init_images()
+        self.positions = self._update_positions(0)
         self.rects = self._update_rects()
-        self.actions = ("export", "import", "disable_all")
 
-    def _init_colors(self):
-        colors = [(0,255,0),
-                  (0,0,255),
-                  (255,0,0)]
-        for index in range(len(colors)):
-            colors[index] = pygame.Color(colors[index])
-        return colors
+    def _init_images(self):
+        images = []
+        for button in self.buttons:
+            new_image = pygame.image.load(f"icons\\Special\\Button_{button}.png")
+            new_image = pygame.transform.scale(new_image, self.size)
+            images.append(new_image)
+        return images
+
+    def _update_positions(self, scroll_pos):
+        total_offset = 0
+        positions = []
+        for n in range(self.count):
+            new_pos = (self.orig_pos[0], self.orig_pos[1] + total_offset + scroll_pos)
+            positions.append(new_pos)
+            total_offset += self.gap + self.size[1]
+        return positions
 
     def _update_rects(self):
-        total_offset = 0
         rects = []
-        for n in range(len(self.colors)):
-            new_pos = (self.pos[0], self.pos[1] + total_offset)
-            rects.append(pygame.Rect(new_pos, self.size))
-            total_offset += self.gap + self.size[1]
+        for pos in self.positions:
+            rects.append(pygame.Rect(pos, self.size))
         return rects
 
     def draw(self, surface):
-        for n in range(len(self.rects)):
-            pygame.draw.rect(surface, self.colors[n], self.rects[n])
+        for n, image in enumerate(self.images):
+            surface.blit(image, self.positions[n])
 
     def scroll(self, scroll_pos):
-        self.pos = (self.orig_pos[0],
-                    self.orig_pos[1] + scroll_pos)
+        self.positions = self._update_positions(scroll_pos)
         self.rects = self._update_rects()
 
     def click(self):
         mouse_pos = pygame.mouse.get_pos()
         for index, rect in enumerate(self.rects):
             if rect.collidepoint(mouse_pos):
-                return self.actions[index]
+                return self.buttons[index]
         return None
 
 
@@ -690,14 +705,16 @@ def main():
             allUpgrades.click()
             box.click()
             match buttons.click():
-                case "export":
+                case "Export":
                     code = allUpgrades.export_code()
                     box.set_contents(code)
-                case "import":
+                case "Import":
                     in_code = text_code_to_int_list(box.text)
                     allUpgrades.import_code(in_code)
-                case "disable_all":
+                case "Disable":
                     allUpgrades.disable_all()
+                case "Randomize":
+                    allUpgrades.randomize()
 
         allUpgrades.hover(dt)
         allUpgrades.update_alphas(dt)
