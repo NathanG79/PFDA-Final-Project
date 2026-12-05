@@ -93,9 +93,9 @@ class Upgrade():
         dot = self.font.render("◈", True, (255,255,255))
         for id, text in enumerate(self.text):
             if text[0]:
-                popup.blit(dot, (0, id * 15))
+                popup.blit(dot, (0, id * 20))
             text_surface = self.font.render(text[2], True, text[1])
-            popup.blit(text_surface, (15, id * 15))
+            popup.blit(text_surface, (15, id * 20))
         return popup
 
     def _get_popup_size(self):
@@ -105,6 +105,8 @@ class Upgrade():
             height += y
             if x > width:
                 width = x
+        width += 40 # extra padding
+        height += 10 # extra padding
         return (width, height)
 
     def draw_icon(self, surface):
