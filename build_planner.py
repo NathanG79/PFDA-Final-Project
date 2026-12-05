@@ -471,6 +471,51 @@ class TextInputBox():
         self._update_surface()
 
 
+class Buttons():
+
+    def __init__(self):
+        self.orig_pos = (1125, 125)
+        self.pos = self.orig_pos
+        self.size = (50, 50)
+        self.gap = 25
+        self.colors = self._init_colors()
+        self.rects = self._update_rects()
+        self.actions = ("export", "import", "disable_all")
+
+    def _init_colors(self):
+        colors = [(0,255,0),
+                  (0,0,255),
+                  (255,0,0)]
+        for index in range(len(colors)):
+            colors[index] = pygame.Color(colors[index])
+        return colors
+
+    def _update_rects(self):
+        total_offset = 0
+        rects = []
+        for n in range(len(self.colors)):
+            new_pos = (self.pos[0], self.pos[1] + total_offset)
+            rects.append(pygame.Rect(new_pos, self.size))
+            total_offset += self.gap + self.size[1]
+        return rects
+
+    def draw(self, surface):
+        for n in range(len(self.rects)):
+            pygame.draw.rect(surface, self.colors[n], self.rects[n])
+
+    def scroll(self, scroll_pos):
+        self.pos = (self.orig_pos[0],
+                    self.orig_pos[1] + scroll_pos)
+        self.rects = self._update_rects()
+
+    def click(self):
+        mouse_pos = pygame.mouse.get_pos()
+        for index, rect in enumerate(self.rects):
+            if rect.collidepoint(mouse_pos):
+                return self.actions[index]
+        return None
+
+
 
 
 def limit_value_to_range(min, target, max):
@@ -608,14 +653,7 @@ def main():
     copy_paste_status = ""
     allUpgrades = AllUpgrades()
     box = TextInputBox()
-
-    rect1 = pygame.Rect((1125, 125), (50, 50))
-    rect2 = pygame.Rect((1125, 200), (50, 50))
-    rect3 = pygame.Rect((1125, 275), (50, 50))
-    green = pygame.Color(30,225,70)
-    red = pygame.Color(255,0,0)
-    blue = pygame.Color(0,0,255)
-
+    buttons = Buttons()
     while running:
         # Event Loop
         for event in pygame.event.get():
@@ -639,6 +677,7 @@ def main():
                                               max_scroll)
             allUpgrades.scroll(scroll_pos)
             box.scroll(scroll_pos)
+            buttons.scroll(scroll_pos)
 
         if copy_paste_status == "copy":
             text = box.text
@@ -650,15 +689,15 @@ def main():
         if pygame.mouse.get_just_pressed()[0]:
             allUpgrades.click()
             box.click()
-            mouse_pos = pygame.mouse.get_pos()
-            if rect1.collidepoint(mouse_pos):
-                code = allUpgrades.export_code()
-                box.set_contents(code)
-            if rect3.collidepoint(mouse_pos):
-                allUpgrades.disable_all()
-            if rect2.collidepoint(mouse_pos):
-                in_code = text_code_to_int_list(box.text)
-                allUpgrades.import_code(in_code)
+            match buttons.click():
+                case "export":
+                    code = allUpgrades.export_code()
+                    box.set_contents(code)
+                case "import":
+                    in_code = text_code_to_int_list(box.text)
+                    allUpgrades.import_code(in_code)
+                case "disable_all":
+                    allUpgrades.disable_all()
 
         allUpgrades.hover(dt)
         allUpgrades.update_alphas(dt)
@@ -667,9 +706,7 @@ def main():
         screen.fill(bg_color)
         allUpgrades.draw(screen)
         box.draw(screen)
-        pygame.draw.rect(screen, green, rect1)
-        pygame.draw.rect(screen, blue, rect2)
-        pygame.draw.rect(screen, red, rect3)
+        buttons.draw(screen)
         pygame.display.flip()
         dt = clock.tick(60)
         scroll_direction = 0
