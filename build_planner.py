@@ -423,13 +423,30 @@ class AllUpgrades():
             mod[1].set_activity(False)
 
     def randomize(self):
-        percent_activated = 15
         for mod in self.mods:
-            rng = random.randint(0,100)
-            if rng < percent_activated:
-                mod[1].set_activity(True)
-            else:
-                mod[1].set_activity(False)
+            mod[1].set_activity(False)
+        count = 50
+        mod_count = len(self.mods) - 1
+        while count > 0:
+            target = random.randint(0,mod_count)
+            if self._check_if_can_be_activated(target):
+                self.mods[target][1].set_activity(True)
+                count -= 1
+
+    def _check_if_can_be_activated(self, id):
+        if self.mods[id][1].is_active:
+            return False
+        if self.relationships[id][0] != []:
+            for exc in self.relationships[id][0]:
+                if self.mods[exc][1].is_active:
+                    return False
+        if self.relationships[id][1] == []:
+            return True
+        else:
+            for parent in self.relationships[id][1]:
+                if not self.mods[parent][1].is_active:
+                    return False
+            return True
 
 
 class TextInputBox():
