@@ -19,6 +19,7 @@ class Upgrade():
         self.popup_pos = (self.pos[0] + self.popup_offset[0],
                           self.pos[1] + self.popup_offset[1])
         self.font = pygame.font.SysFont("segoe-ui-symbol", 15)
+        self.name_font = pygame.font.SysFont("segoe-ui-symbol", 25)
         self._init_text(text)
         self.image = self._init_image()
         self.highlight_images = self._init_highlight_images()
@@ -91,11 +92,12 @@ class Upgrade():
     def _init_popup_surface(self):
         popup = pygame.Surface(self._get_popup_size())
         dot = self.font.render("◈", True, (255,255,255))
+        name_size = self._init_upgrade_name_display(popup)
         for id, text in enumerate(self.text):
             if text[0]:
-                popup.blit(dot, (0, id * 20))
+                popup.blit(dot, (0, id * 20 + name_size[1]))
             text_surface = self.font.render(text[2], True, text[1])
-            popup.blit(text_surface, (15, id * 20))
+            popup.blit(text_surface, (15, id * 20 + name_size[1]))
         return popup
 
     def _get_popup_size(self):
@@ -107,7 +109,16 @@ class Upgrade():
                 width = x
         width += 40 # extra padding
         height += 10 # extra padding
+        height += self.name_font.get_height() # to account for the name
         return (width, height)
+
+    def _init_upgrade_name_display(self, surface):
+        name_text = self.name.replace("_", " ")
+        name_render = self.name_font.render(name_text, True, (255,255,255))
+        name_size = self.name_font.size(self.name)
+        name_x_location = ((surface.width - name_size[0]) / 2, 0)
+        surface.blit(name_render, name_x_location)
+        return name_size
 
     def draw_icon(self, surface):
         surface.blit(self.image, self.pos)
