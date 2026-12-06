@@ -91,9 +91,9 @@ class Upgrade():
         name_size = self._init_upgrade_name_display(popup)
         for id, text in enumerate(self.text):
             if text[0]:
-                popup.blit(dot, (0, id * 20 + name_size[1]))
+                popup.blit(dot, (8, id * 20 + name_size[1]))
             text_surface = self.font.render(text[2], True, text[1])
-            popup.blit(text_surface, (15, id * 20 + name_size[1]))
+            popup.blit(text_surface, (25, id * 20 + name_size[1]))
         return popup
 
     def _get_popup_size(self):
@@ -103,7 +103,7 @@ class Upgrade():
             height += y
             if x > width:
                 width = x
-        width += 40 # extra padding
+        width += 50 # extra padding
         height += 10 # extra padding
         return (width, height)
 
