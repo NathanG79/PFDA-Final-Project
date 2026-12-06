@@ -744,9 +744,9 @@ def main():
 
         # Render & Display
         screen.fill(bg_color)
-        allUpgrades.draw(screen)
         box.draw(screen)
         buttons.draw(screen)
+        allUpgrades.draw(screen)
         pygame.display.flip()
         dt = clock.tick(60)
         scroll_direction = 0
