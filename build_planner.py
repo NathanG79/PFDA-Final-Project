@@ -21,20 +21,19 @@ class Upgrade():
         self.font = pygame.font.SysFont("segoe-ui-symbol", 15)
         self.name_font = pygame.font.SysFont("segoe-ui-symbol", 25)
         self._init_text(text)
-        self.image = self._init_image()
-        self.highlight_images = self._init_highlight_images()
+        self.images = self._init_images()
         self.popup = self._init_popup_surface()
         self.is_active = is_active
         self.hover_id = None
         self.mutually_exclusives = []
         self.parents = []
         self.children = []
-        self.last_alpha = 0
-        self.target_alpha = 255
-        self.current_alpha = 125
-        self.fade_length = 125
+        self.last_alphas = [0,0,0,0,0]
+        self.target_alphas = [255,0,0,0,0]
+        self.current_alphas = [125,0,0,0,0]
+        self.fade_length = 500
         self.fade_progress = 0
-        self._update_alpha()
+        self._update_alphas()
         self.active_highlight = None
 
     def _init_text(self, text):
@@ -76,18 +75,14 @@ class Upgrade():
             case _:
                 return (50,50,50)
 
-    def _init_image(self):
-        image = pygame.image.load(f"icons\\{self.name}.webp")
-        image = pygame.transform.scale(image, self.size)
-        return image
-
-    def _init_highlight_images(self):
-        highlight_images = {}
+    def _init_images(self):
+        images = [pygame.image.load(f"icons\\{self.name}.webp")]
         for color in ("White", "Red", "Green", "Blue"):
             new_img = pygame.image.load(f"icons\\Special\\Highlight_{color}.png")
-            new_img = pygame.transform.scale(new_img, self.size)
-            highlight_images[color] = new_img
-        return highlight_images
+            images.append(new_img)
+        for n in range(len(images)):
+            images[n] = pygame.transform.scale(images[n], self.size)
+        return images
 
     def _init_popup_surface(self):
         popup = pygame.Surface(self._get_popup_size())
@@ -121,10 +116,8 @@ class Upgrade():
         return name_size
 
     def draw_icon(self, surface):
-        surface.blit(self.image, self.pos)
-        if self.active_highlight != None:
-            color = self.active_highlight
-            surface.blit(self.highlight_images[color], self.pos)
+        for image in self.images:
+            surface.blit(image, self.pos)
 
     def draw_popup(self, surface):
         surface.blit(self.popup, self.popup_pos)
@@ -137,81 +130,81 @@ class Upgrade():
 
     def toggle_activity(self):
         self.is_active = not self.is_active
-        self._set_active_highlight()
-        self._update_alpha()
+        self._update_alphas()
 
     def set_activity(self, new_state):
         self.is_active = new_state
-        self._set_active_highlight()
-        self._update_alpha()
+        self._update_alphas()
 
     def set_hover_id(self, hover_id):
         self.hover_id = hover_id
-        self._set_active_highlight()
-        self._update_alpha()
+        self._update_alphas()
 
-    def _update_alpha(self):
-        alpha = self._determine_alpha()
-        self.last_alpha = self.current_alpha
-        self.target_alpha = alpha
+    def _update_alphas(self):
+        # called when alpha changes for whatever reason
+        self._determine_alphas()
+        self.last_alphas = self.current_alphas
         self.fade_progress = 0
-        self.image.set_alpha(self.current_alpha)
-        for n in self.highlight_images:
-            self.highlight_images[n].set_alpha(self.current_alpha)
+        self._apply_alphas()
 
-    def _determine_alpha(self):
-        # Gonna just let this function get messy for now.
-        # I'll clean it up once all of it exists.
-        match self.is_active, self.hover_id:
-            case True, None: # on, nothing hovered
-                alpha = 255
-            case True, self.mod_id: # on, self hovered
-                alpha = 255
-            case True, _: # on, other hovered
-                alpha = 150
-            case False, None: # off, nothing hovered
-                alpha = 50
-            case False, self.mod_id: # off, self hovered
-                alpha = 255
-            case False, _: # off, other hovered
-                alpha = 25
+    def _determine_alphas(self):
+        # called to determine new alpha
         if self.hover_id in self.mutually_exclusives:
-            if self.is_active:
-                alpha = 200
-            else:
-                alpha = 100
-        if self.hover_id in self.children:
-            alpha = 75
-        if self.hover_id in self.parents:
-            alpha = 75
-        return alpha
+            # mutually exclusive with hovered upgrade
+            if self.is_active: # mutually exclusive and on
+                self.target_alphas = [200,0,200,0,0]
+            else: # mutually exclusive and off
+                self.target_alphas = [100,0,100,0,0]
+
+        elif self.hover_id in self.children:
+            # child of hovered upgrade
+            if self.is_active: # child and on
+                self.target_alphas = [150,0,0,0,150]
+            else: #child and off
+                self.target_alphas = [75,0,0,0,75]
+
+        elif self.hover_id in self.parents:
+            # parent of hovered upgrade
+            if self.is_active: # parent and on
+                self.target_alphas = [150,0,0,150,0]
+            else: # parent and off
+                self.target_alphas = [75,0,0,75,0]
+
+        else:
+            # not related to hovered upgrade
+            match self.is_active, self.hover_id:
+                case True, None: # on, nothing hovered
+                    self.target_alphas = [255,255,0,0,0]
+                case True, self.mod_id: # on, self hovered
+                    self.target_alphas = [255,255,0,0,0]
+                case True, _: # on, other hovered
+                    self.target_alphas = [150,150,0,0,0]
+                case False, None: # off, nothing hovered
+                    self.target_alphas = [50,0,0,0,0]
+                case False, self.mod_id: # off, self hovered
+                    self.target_alphas = [255,0,0,0,0]
+                case False, _: # off, other hovered
+                    self.target_alphas = [25,0,0,0,0]
 
     def alpha_fade(self, dt):
+        # called every frame to process current alpha state
         self.fade_progress += dt
         if self.fade_progress > self.fade_length:
             self.fade_progress = self.fade_length
         progress = (self.fade_progress / self.fade_length)
-        self.current_alpha = ((self.target_alpha - self.last_alpha)
-                              * progress + self.last_alpha)
-        self.image.set_alpha(self.current_alpha)
-        for n in self.highlight_images:
-            self.highlight_images[n].set_alpha(self.current_alpha)
+        for index in range(len(self.current_alphas)):
+            target = self.target_alphas[index]
+            last = self.last_alphas[index]
+            new_alpha = (target - last) * progress + last
+            self.current_alphas[index] = new_alpha
+        self._apply_alphas()
 
-    def _set_active_highlight(self):
-        colors = ("White", "Red", "Green", "Blue")
-        if self.hover_id in self.mutually_exclusives:
-            self.active_highlight = colors[1]
-        elif self.hover_id in self.parents:
-            self.active_highlight = colors[2]
-        elif self.hover_id in self.children:
-            self.active_highlight = colors[3]
-        elif self.is_active:
-            self.active_highlight = colors[0]
-        else:
-            self.active_highlight = None
+    def _apply_alphas(self):
+        for index, image in enumerate(self.images):
+            image.set_alpha(self.current_alphas[index])
 
     def return_rect(self):
-        rect = self.image.get_rect()
+        rect = self.images[0].get_rect()
         rect = pygame.Rect(self.pos[0], self.pos[1],
                            rect[2], rect[3])
         return rect
