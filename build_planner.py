@@ -20,6 +20,7 @@ class Upgrade():
                           self.pos[1] + self.popup_offset[1])
         self.font = pygame.font.SysFont("segoe-ui-symbol", 15)
         self.name_font = pygame.font.SysFont("segoe-ui-symbol", 25)
+        self.name_font.set_underline(True)
         self.colors = {
             "trans black": pygame.Color(0,0,0,200),
             "white": pygame.Color(255,255,255),
