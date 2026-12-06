@@ -689,7 +689,7 @@ def should_copy_or_paste():
 def main():
     pygame.init()
     pygame.display.set_caption("Nova Drift Build Planner")
-    resolution = (1200, 900)
+    resolution = pygame.display.list_modes()[0]
     screen = pygame.display.set_mode(resolution)
 
     clock = pygame.time.Clock()
