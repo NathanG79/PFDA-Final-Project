@@ -85,7 +85,8 @@ class Upgrade():
         return images
 
     def _init_popup_surface(self):
-        popup = pygame.Surface(self._get_popup_size())
+        popup = pygame.Surface(self._get_popup_size(), pygame.SRCALPHA)
+        popup.fill(pygame.Color(0,0,0,200))
         dot = self.font.render("◈", True, (255,255,255))
         name_size = self._init_upgrade_name_display(popup)
         for id, text in enumerate(self.text):
