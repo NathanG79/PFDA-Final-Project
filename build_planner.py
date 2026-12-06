@@ -20,6 +20,13 @@ class Upgrade():
                           self.pos[1] + self.popup_offset[1])
         self.font = pygame.font.SysFont("segoe-ui-symbol", 15)
         self.name_font = pygame.font.SysFont("segoe-ui-symbol", 25)
+        self.colors = {
+            "trans black": pygame.Color(0,0,0,200),
+            "white": pygame.Color(255,255,255),
+            "blue": pygame.Color(109,158,235),
+            "red": pygame.Color(224,102,102),
+            "grey": pygame.Color(50,50,50)
+        }
         self._init_text(text)
         self.images = self._init_images()
         self.popup = self._init_popup_surface()
@@ -67,13 +74,13 @@ class Upgrade():
     def _get_color(self, marker):
         match marker:
             case "+":
-                return (109,158,235)
+                return self.colors["blue"]
             case "=":
-                return (255,255,255)
+                return self.colors["white"]
             case "-":
-                return (224,102,102)
+                return self.colors["red"]
             case _:
-                return (50,50,50)
+                return self.colors["grey"]
 
     def _init_images(self):
         images = [pygame.image.load(f"icons\\{self.name}.webp")]
@@ -85,8 +92,13 @@ class Upgrade():
         return images
 
     def _init_popup_surface(self):
-        popup = pygame.Surface(self._get_popup_size(), pygame.SRCALPHA)
-        popup.fill(pygame.Color(0,0,0,200))
+        size = self._get_popup_size()
+        rect = pygame.Rect((0, 0), size)
+        popup = pygame.Surface(size, pygame.SRCALPHA)
+        pygame.draw.rect(popup, self.colors["trans black"], rect,
+                         border_radius = 10)
+        pygame.draw.rect(popup, self.colors["white"], rect,
+                         width = 2, border_radius = 10)
         dot = self.font.render("◈", True, (255,255,255))
         name_size = self._init_upgrade_name_display(popup)
         for id, text in enumerate(self.text):
