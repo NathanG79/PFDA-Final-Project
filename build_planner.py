@@ -688,6 +688,9 @@ def should_copy_or_paste():
 
 def main():
     pygame.init()
+    allUpgrades = AllUpgrades()
+    box = TextInputBox()
+    buttons = Buttons()
     pygame.display.set_caption("Nova Drift Build Planner")
     resolution = pygame.display.list_modes()[0]
     screen = pygame.display.set_mode(resolution)
@@ -702,9 +705,6 @@ def main():
     min_scroll = -1000
     max_scroll = 0
     copy_paste_status = ""
-    allUpgrades = AllUpgrades()
-    box = TextInputBox()
-    buttons = Buttons()
     while running:
         # Event Loop
         for event in pygame.event.get():
