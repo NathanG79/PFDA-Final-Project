@@ -97,7 +97,7 @@ class Upgrade():
         return popup
 
     def _get_popup_size(self):
-        width, height = 0, 0
+        width, height = self.name_font.size(self.name)
         for line in self.text:
             x,y = self.font.size(line[2])
             height += y
@@ -105,7 +105,6 @@ class Upgrade():
                 width = x
         width += 40 # extra padding
         height += 10 # extra padding
-        height += self.name_font.get_height() # to account for the name
         return (width, height)
 
     def _init_upgrade_name_display(self, surface):
