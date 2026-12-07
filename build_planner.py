@@ -12,6 +12,7 @@ class Upgrade():
         self.mod_id = mod_id
         self.name = name
         self.size = size
+        self.center_pos = center_pos
         self.orig_pos = (center_pos[0] - self.size[0] / 2,
                          center_pos[1] - self.size[1] / 2)
         self.pos = self.orig_pos
@@ -232,7 +233,7 @@ class AllUpgrades():
 
     def __init__(self):
         size_mult = 1/5
-        self.size = (270 * size_mult, 315 * size_mult)
+        self.size = (270 * size_mult, 315 * size_mult) # (54, 63)
         self._init_hex_collision_requirements()
         self.hover_id = None
         self.hover_time = 0
@@ -289,17 +290,24 @@ class AllUpgrades():
         x_diffs = (30, 0, 60, 30)
         y_diffs = (0, 50, 50, 100)
         if category == "gear":
-            x = num_in_group * 60 + 50
-            y = subcategory_num * 75
+            x = subcategory_num * 75
+            y = num_in_group * (63 + 10) + 75
         elif category == "mod":
-            x = 50 + 150 * (group_num % 7) + x_diffs[num_in_group - 1]
-            y = 325 + 200 * (group_num // 7) + y_diffs[num_in_group - 1]
+            x = (350 + x_diffs[num_in_group - 1] + 180 * (group_num % 7)
+                 + 90 * ((group_num // 7) % 2))
+            y = 75 + y_diffs[num_in_group - 1] + 150 * (group_num // 7)
         elif category == "super":
-            x = 50 + num_in_group * 30
-            y = 1150 + (num_in_group % 2) * 50
+            if subcategory_num == 1:
+                x = (350 + (((num_in_group % 3)) // 2) * 30
+                     + (num_in_group // 3) * 60)
+                y = 725 + ((-1 * num_in_group) % 3) * 50
+            else:
+                x = 380 + num_in_group * 60
+                y = 875
         elif category == "wild":
-            x = 50 + num_in_group * 30
-            y = 1200 + subcategory_num * 125 + (num_in_group % 2) * 50
+            x = (830 + (((num_in_group % 3)) // 2) * 30 + (num_in_group // 3)
+                 * 60 + (group_num - 1) * 30 + [0,480,840][subcategory_num])
+            y = 725 + ((-1 * num_in_group) % 3) * 50
         return x, y
 
     def _convert_name_lists_to_id_lists(self):
@@ -471,9 +479,9 @@ class AllUpgrades():
 class TextInputBox():
 
     def __init__(self):
-        self.orig_pos = (700, 125)
+        self.orig_pos = (800, 900)
         self.pos = self.orig_pos
-        self.size = (400, 50)
+        self.size = (500, 50)
         self.color = pygame.Color(100,100,100)
         self.rect = pygame.Rect(self.pos, self.size)
         self.is_active = False
@@ -519,9 +527,9 @@ class TextInputBox():
 class Buttons():
 
     def __init__(self):
-        self.orig_pos = (1125, 125)
+        self.orig_pos = (920, 975)
         self.size = (50, 50)
-        self.gap = 25
+        self.gap = 20
         self.buttons = ("Export", "Import", "Disable", "Randomize")
         self.count = len(self.buttons)
         self.images = self._init_images()
@@ -540,7 +548,7 @@ class Buttons():
         total_offset = 0
         positions = []
         for n in range(self.count):
-            new_pos = (self.orig_pos[0], self.orig_pos[1] + total_offset + scroll_pos)
+            new_pos = (self.orig_pos[0] + total_offset, self.orig_pos[1] + scroll_pos)
             positions.append(new_pos)
             total_offset += self.gap + self.size[1]
         return positions
