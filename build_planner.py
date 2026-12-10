@@ -16,9 +16,6 @@ class Upgrade():
         self.orig_pos = (center_pos[0] - self.size[0] / 2,
                          center_pos[1] - self.size[1] / 2)
         self.pos = self.orig_pos
-        self.popup_offset = (50, -50)
-        self.popup_pos = (self.pos[0] + self.popup_offset[0],
-                          self.pos[1] + self.popup_offset[1])
         self.font = pygame.font.SysFont("segoe-ui-symbol", 15)
         self.name_font = pygame.font.SysFont("segoe-ui-symbol", 25)
         self.name_font.set_underline(True)
@@ -44,6 +41,8 @@ class Upgrade():
         self.fade_progress = 0
         self._update_alphas()
         self.active_highlight = None
+        self.popup_offset = (50, -50)
+        self.popup_pos = self._init_popup_pos()
 
     def _init_text(self, text):
         full_text = list_from_csv_item(text.replace("`",","))
@@ -128,6 +127,14 @@ class Upgrade():
         name_x_location = ((surface.width - name_size[0]) / 2, 0)
         surface.blit(name_render, name_x_location)
         return name_size
+
+    def _init_popup_pos(self):
+        pos = (self.pos[0] + self.popup_offset[0],
+               self.pos[1] + self.popup_offset[1])
+        if self.popup.get_width() + self.pos[0] + self.size[0] > 1900:
+            pos = (pos[0] - self.popup.get_width() - self.size[0],
+                   pos[1])
+        return pos
 
     def draw_icon(self, surface):
         for image in self.images:
